@@ -8,7 +8,7 @@
 <meta property="og:description" content="Find the bugs, clear the suspects and meet Yuliia Chemen, QA engineer.">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* A quiet gallery: lavender walls, blush, powder blue and sage rooms, iris accent. One palette in both themes. */
 :root{color-scheme:light;--lav:#e6def1;--blush:#f7e1e3;--blue:#d3e3ef;--sage:#d6e6db;--white:#fff;--ink:#25223a;--soft:#5d5874;--iris:#51449f;--line:#25223a26}
@@ -31,15 +31,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#25223a" stop-opacity=".3"/></linearGradient>
-<g id="bug">
-<g fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-32V-3H-31M17-32V-3H31M-38-92Q-62-82-40-60M38-92Q62-82 40-60"/><path stroke-width="3" d="M-12-150Q-16-178-32-180M12-150Q16-178 32-180"/></g>
+<path id="legs" fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-17-34V-3H-31M17-34V-3H31"/>
+<path id="armL" fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" d="M-38-92Q-62-82-40-60"/>
+<path id="armR" fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" d="M38-92Q62-82 40-60"/>
+<g id="torso">
+<path fill="none" stroke="#25223a" stroke-width="3" stroke-linecap="round" d="M-12-150Q-16-178-32-180M12-150Q16-178 32-180"/>
 <g fill="#25223a"><circle cx="-33" cy="-180" r="4"/><circle cx="33" cy="-180" r="4"/></g>
+<ellipse cy="-74" rx="31" ry="47" fill="#fffaf7"/>
+<g><path d="M-3-125C-32-125-47-101-47-73C-47-47-36-28-20-20C-13-40-8-70-3-125Z" fill="currentColor"/><path d="M-3-125C-32-125-47-101-47-73C-47-47-36-28-20-20C-13-40-8-70-3-125Z" fill="url(#sheen)"/></g>
+<g transform="scale(-1 1)"><path d="M-3-125C-32-125-47-101-47-73C-47-47-36-28-20-20C-13-40-8-70-3-125Z" fill="currentColor"/><path d="M-3-125C-32-125-47-101-47-73C-47-47-36-28-20-20C-13-40-8-70-3-125Z" fill="#25223a" opacity=".12"/></g>
+<g fill="#fff"><circle cx="-24" cy="-98" r="4.5" opacity=".85"/><circle cx="-34" cy="-75" r="5" opacity=".85"/><circle cx="-24" cy="-50" r="4.5" opacity=".85"/><circle cx="24" cy="-98" r="4.5" opacity=".75"/><circle cx="34" cy="-75" r="5" opacity=".75"/><circle cx="24" cy="-50" r="4.5" opacity=".75"/></g>
+<g fill="#25223a"><circle cy="-76" r="2.4"/><circle cy="-60" r="2.4"/></g>
 <ellipse cy="-134" rx="29" ry="23" fill="#25223a"/>
-<ellipse cy="-76" rx="43" ry="51" fill="currentColor"/><ellipse cy="-76" rx="43" ry="51" fill="url(#sheen)"/>
-<path d="M0-127V-25" stroke="#25223a" stroke-width="2"/>
-<g fill="#fff"><circle cx="-24" cy="-62" r="5" opacity=".8"/><circle cx="24" cy="-62" r="5" opacity=".6"/><circle cx="-17" cy="-90" r="4" opacity=".8"/><circle cx="17" cy="-90" r="4" opacity=".6"/><circle cx="-11" cy="-137" r="9.5"/><circle cx="11" cy="-137" r="9.5"/></g>
+<path d="M0-103L-15-111Q-18-103-15-94ZM0-103L15-111Q18-103 15-94Z" fill="#51449f"/><circle cy="-103" r="4" fill="#3b3180"/>
+<g fill="#fff"><circle cx="-11" cy="-137" r="9.5"/><circle cx="11" cy="-137" r="9.5"/></g>
 <g fill="#25223a"><circle cx="-8" cy="-136" r="4.5"/><circle cx="14" cy="-136" r="4.5"/></g>
 </g>
+<g id="bug"><use href="#legs"/><use href="#armL"/><use href="#armR"/><use href="#torso"/></g>
 <g id="hat"><path d="M-42-152Q0-165 42-152Q0-141-42-152Z" fill="#6a5fa8"/><path d="M-25-154Q-26-189-10-185Q0-179 10-185Q26-189 25-154Q0-162-25-154Z" fill="#8a80c4"/><path d="M-25-160Q0-168 25-160V-154Q0-162-25-154Z" fill="#f7e1e3"/></g>
 </defs></svg>
 
@@ -61,15 +69,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 #start .txt{display:grid;gap:22px}#start small{font-size:14px;color:var(--soft)}
+.case{gap:12px;padding-left:18px}.case svg{width:34px;height:34px;flex:none;animation:look 3.2s ease-in-out infinite}
+@keyframes look{0%,55%,100%{transform:none}65%{transform:translate(3px,-2px) rotate(-14deg)}80%{transform:translate(-2px,1px) rotate(12deg)}}
+#dust{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3}
 .show{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 30px 70px -36px #25223a88}
+.d,.up,.al,.ar,.ht{transform-origin:0 0;animation:0s ease-in-out infinite alternate}
+.up{transform-origin:0 -32px}.al{transform-origin:-38px -92px}.ar{transform-origin:38px -92px}.ht{transform-origin:0 -156px}
+@keyframes hop{0%,15%{transform:scale(1.06,.93)}100%{transform:translateY(-24px) scale(.97,1.04)}}
+@keyframes sway{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes groove{from{transform:rotate(-8deg) scaleY(.95)}to{transform:rotate(8deg) scaleY(1.02)}}
+@keyframes twist{0%{transform:translateX(-9px) rotate(-7deg)}50%{transform:translateY(-12px)}100%{transform:translateX(9px) rotate(7deg)}}
+@keyframes lup{from{transform:rotate(10deg)}to{transform:rotate(125deg)}}@keyframes rup{from{transform:rotate(-10deg)}to{transform:rotate(-125deg)}}
+@keyframes tip{0%,60%{transform:none}100%{transform:translateY(-15px) rotate(9deg)}}
+.d1{animation-name:hop;animation-duration:.42s}.d1 .al{animation-name:lup;animation-duration:.42s}.d1 .ar{animation-name:rup;animation-duration:.42s}
+.d2 .up{animation-name:sway;animation-duration:.84s}.d2 .al{animation-name:lup;animation-duration:.84s}.d2 .ar{animation-name:rup;animation-duration:.84s;animation-direction:alternate-reverse}
+.d3{animation-name:twist;animation-duration:.42s}.d3 .al{animation-name:lup;animation-duration:.84s}.d3 .ar{animation-name:rup;animation-duration:.84s}
+.d4 .up{animation-name:groove;animation-duration:.84s}.d4 .ht{animation-name:tip;animation-duration:.84s}.d4 .ar{animation-name:rup;animation-duration:.84s}
 @media(max-width:760px){#start .in{grid-template-columns:minmax(0,1fr)}}
 </style>
+<canvas id="dust" aria-hidden="true"></canvas>
 <section id="start" class="band"><div class="in">
 <div class="txt">
 <h1 tabindex="-1">The Case of the False Resignation</h1>
 <p>Hello, detective. I'm Yuliia, a QA engineer, and I need a second pair of eyes.</p>
 <p>A meeting app called Murmur says Mykola quit his job. Mykola says he never did. The new version ships tonight. Help me find out what broke.</p>
-<div class="row"><a class="btn go" href="#scene">Take the case</a><a class="btn" href="#cv">Skip the game, show CV</a></div>
+<div class="row"><a class="btn go case" href="#scene"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25.5 25.5L35.5 35.5" stroke="#cdbdf5" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="16" r="12.5" fill="#e9f3fa" stroke="#fff" stroke-width="3"/><g stroke="#25223a" stroke-width="1.3" stroke-linecap="round"><path d="M10.5 15L8 13.5M10 18.5H7.5M21.5 15L24 13.5M22 18.5H24.5M14.5 9L12.8 6.8M17.5 9L19.2 6.8"/></g><ellipse cx="16" cy="18" rx="5.6" ry="6.3" fill="#e79aa8"/><path d="M16 12V24" stroke="#25223a" stroke-width="1"/><circle cx="16" cy="11" r="3.2" fill="#25223a"/><g fill="#fff"><circle cx="13.3" cy="16.5" r="1"/><circle cx="18.7" cy="16.5" r="1"/><circle cx="13.6" cy="20.3" r="1"/><circle cx="18.4" cy="20.3" r="1"/></g><path d="M8 12Q10 7.5 14 6.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Take the case</a><a class="btn" href="#cv">Skip the game, show CV</a></div>
 <small>Takes about 3 minutes. Murmur, its users and its bugs are invented.</small>
 </div>
 <svg class="show" viewBox="0 0 560 480" role="img" aria-label="Four jewel-like beetles stand on pastel plinths in a gallery">
@@ -83,19 +107,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 <path d="M150 290H270V450H150Z" fill="#f8e6e8"/><path d="M238 290H270V450H238Z" fill="#e6c6cd"/><ellipse cx="210" cy="290" rx="60" ry="10" fill="#fff5f6"/>
 <path d="M290 376H386V450H290Z" fill="#c6d9e8"/><path d="M360 376H386V450H360Z" fill="#a9c2d6"/><ellipse cx="338" cy="376" rx="48" ry="8" fill="#e3eef6"/>
 <path d="M404 320H528V450H404Z" fill="#cdc0e4"/><path d="M494 320H528V450H494Z" fill="#b0a1d0"/><ellipse cx="466" cy="320" rx="62" ry="10" fill="#e6def4"/></g>
-<g transform="translate(80 352) scale(.95)" color="#86b79b"><use href="#bug"/></g>
-<g transform="translate(210 292) scale(1.05)" color="#e79aa8"><use href="#bug"/></g>
-<g transform="translate(338 377) scale(.8)" color="#7fb0d3"><use href="#bug"/></g>
-<g transform="translate(466 322) scale(1.12)" color="#9a86d6"><use href="#bug"/><use href="#hat"/></g>
+<g transform="translate(80 352) scale(.95)" color="#86b79b"><g class="d d1"><use href="#legs"/><g class="up"><use class="al" href="#armL"/><use class="ar" href="#armR"/><use href="#torso"/></g></g></g>
+<g transform="translate(210 292) scale(1.05)" color="#e79aa8"><g class="d d2"><use href="#legs"/><g class="up"><use class="al" href="#armL"/><use class="ar" href="#armR"/><use href="#torso"/></g></g></g>
+<g transform="translate(338 377) scale(.8)" color="#7fb0d3"><g class="d d3"><use href="#legs"/><g class="up"><use class="al" href="#armL"/><use class="ar" href="#armR"/><use href="#torso"/></g></g></g>
+<g transform="translate(466 322) scale(1.12)" color="#9a86d6"><g class="d d4"><use href="#legs"/><g class="up"><use class="al" href="#armL"/><use class="ar" href="#armR"/><use href="#torso"/><use class="ht" href="#hat"/></g></g></g>
 </svg>
 </div></section>
 
 <style>
 #scene{background:var(--blue)}
-#scene .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);grid-template-rows:auto 1fr;gap:28px clamp(28px,6vw,80px);align-items:start}
+#scene .in{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px 48px;align-items:start}#scene .brief:first-child{grid-column:1/-1}
 .brief{display:grid;gap:18px}
-.phone{background:var(--ink);border-radius:46px;padding:11px;box-shadow:0 40px 70px -34px #25223a;margin-right:10px;grid-column:2;grid-row:1/3;position:relative}
-.scr{background:#fff;border-radius:36px;padding:12px 16px;display:grid;gap:9px;font-size:15px;line-height:1.4}
+.tablet{background:var(--ink);border-radius:34px;padding:16px;box-shadow:0 40px 70px -34px #25223a;margin-right:10px;position:relative}.tablet::before{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;border-radius:50%;background:#6a6590}
+.scr{background:#fff;border-radius:20px;padding:10px 18px;display:grid;gap:10px;font-size:15px;line-height:1.4}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 22px;align-items:start}.cols>div{display:grid;gap:10px}
 .scr button{border:0;background:none;text-align:left;padding:6px 8px;border-radius:10px;font-size:15px;min-height:36px}
 .scr button:hover{box-shadow:inset 0 0 0 2px #51449f55}
 .bar{display:flex;justify-content:space-between;font-weight:600}
@@ -103,53 +128,88 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scr .sum,.scr .nxt{background:var(--sage);padding:10px 12px}
 .say b{display:block;font-size:13px}
 .scr .pill{background:var(--iris);color:#fff;font-weight:600;text-align:center;min-height:44px;border-radius:99px}
-.scr .wide{width:calc(100% + 47px);white-space:nowrap}
+.scr .wide{width:calc(100% + 52px);white-space:nowrap}
+.scr .wait{background:var(--blue);padding:10px 12px}.wait b{display:block}.wait span{display:flex;align-items:center;gap:8px}.wait i{width:14px;height:14px;border-radius:50%;border:2.5px solid #51449f44;border-top-color:var(--iris);animation:spin 1.1s linear infinite}.wait.found i{animation:none}@keyframes spin{to{transform:rotate(360deg)}}
+.scr .save{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--iris)}.save b{color:var(--iris)}.save small{font-size:13px;color:var(--soft)}.scr .save.found small{padding-right:26px}
 .scr .del{background:var(--blush);padding:12px;text-align:center;font-weight:600}.del i{font-style:normal;display:inline-block;background:#fff;border-radius:99px;padding:4px 18px;margin:8px 4px 0;font-weight:500}
 .scr .pay{background:var(--lav);padding:14px}.pay b{font-size:19px;display:block}.pay small{font-size:13px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:6px}.tabs button{text-align:center;padding:6px 2px}
-.scr .found{box-shadow:0 0 0 2.5px var(--iris)!important;position:relative}
+.scr .found{position:relative}.scr .found:hover{box-shadow:none}
+.scr .found::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#ffffffa6}
+.scr .found.first::before{content:"";position:absolute;right:10px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;z-index:1;background:#4f8a66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.500L9.500 15L16 7.500' fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.scr .meta .found{padding-right:38px}
 .scr .hint{animation:p .7s 4 alternate}@keyframes p{to{box-shadow:0 0 0 7px #51449f66}}
 #crawl{position:absolute;left:0;top:44%;width:56px;height:56px;border:0;background:none;padding:0;border-radius:50%;color:#86b79b;animation:walk 16s linear infinite;z-index:2}
 #crawl svg{width:52px;height:54px;display:block;margin:auto;transition:transform .5s}
 @keyframes walk{0%{transform:translate(-22px,0)}25%{transform:translate(-14px,-150px)}50%{transform:translate(-24px,-20px)}75%{transform:translate(-16px,170px)}100%{transform:translate(-22px,0)}}
 #crawl.hint{animation:walk 16s linear infinite paused,p .7s 8 alternate;background:#fff;box-shadow:0 0 0 3px var(--iris)}
-#crawl.found{animation-play-state:paused;box-shadow:0 0 0 2.5px var(--iris);background:#fff}#crawl.found svg{transform:rotate(180deg)}
-#book{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#book li{border:1px dashed #25223a55;border-radius:14px;min-height:64px;display:grid;align-items:center;padding:4px 16px;color:var(--soft);font-size:15px}
-#book li.y{background:#fff;border:1px solid #fff}
-#book button{border:0;background:none;padding:4px 0;min-height:48px;font-weight:600;color:var(--ink);text-align:left;line-height:1.3}
+#crawl.found{animation-play-state:paused;opacity:.5}#crawl.found svg{transform:rotate(180deg)}
+#count{font-size:29px}
+#book{list-style:none;margin:0;padding:0;display:grid;column-gap:22px}
+#book li{border-top:1px solid #e3e0ec;margin:0}
+#book button{border:0;background:none;padding:6px 0;width:100%;min-height:44px;font-size:16px;font-weight:500;line-height:1.3;color:var(--ink);text-align:left}#book button:hover{color:var(--iris);text-decoration:underline}
+#book .new{animation:pop .45s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.tablet,.tablet button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Cpath%20d%3D%22M23%2023L35%2035%22%20stroke%3D%22%2351449f%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%2211%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.35%22%20stroke%3D%22%2325223a%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M8%2011Q10%207.500%2013.500%207%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") 14 14,pointer}
+#scene{position:relative;overflow:hidden;padding-top:104px}
+.tape{position:absolute;left:-3%;top:22px;width:106%;transform:rotate(-1.2deg);background:repeating-linear-gradient(115deg,#51449f 0 26px,#6d60bb 26px 52px);color:#fff;font-weight:700;font-size:16px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;box-shadow:0 8px 18px -10px #25223a}
+.tape span{display:inline-block;padding:9px 0}
+#scene .brief:first-child{padding-right:310px;position:relative}
+.sleuth{position:absolute;right:52px;bottom:-34px;width:150px;height:auto;z-index:1;overflow:visible}.sleuth .lens{transform-origin:46px -84px;animation:peer 3s ease-in-out infinite alternate}.sleuth .ey{animation:eyes 3s ease-in-out infinite alternate}
+@keyframes peer{0%,20%{transform:rotate(-10deg)}80%,100%{transform:rotate(16deg)}}
+.note{position:relative;background:#fffdf9;border-radius:6px 18px 18px 6px;padding:30px 18px 16px 34px;box-shadow:0 22px 44px -26px #25223a,8px 8px 0 #b9a9e3;overflow:hidden}
+.note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:radial-gradient(circle at 11px 13px,var(--blue) 0 5px,#0000 5.5px) 0 0/22px 26px,linear-gradient(90deg,#0000 21px,#f0a9b8 21px)}
+#dots{display:flex;gap:7px;margin:12px 0 10px}#dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #a79fc4}#dots i.y{background:#4f8a66;border-color:#4f8a66}
+#none{color:var(--soft);font-size:16px}
+.gleam{position:relative;background:linear-gradient(110deg,#f6cfd8,#d9cbf5 50%,#bfdcf2);border-color:#9a86d6;gap:10px;padding-left:18px;box-shadow:0 0 0 0 #9a86d699;animation:aura 2.6s ease-out infinite}
+.gleam:hover{background:linear-gradient(110deg,#f9bccb,#c6b2f5 50%,#a5d0f0);color:var(--ink)}
+.gleam svg{width:34px;height:34px;flex:none;overflow:visible}.gleam .wand{transform-origin:8px 32px;animation:wave 2.6s ease-in-out infinite}.gleam .tw{animation:tw 1.3s ease-in-out infinite alternate}.gleam .tw:nth-of-type(2){animation-delay:-.6s}.gleam .tw:nth-of-type(3){animation-delay:-1s}
+@keyframes aura{0%{box-shadow:0 0 0 0 #9a86d699}70%,100%{box-shadow:0 0 0 16px #9a86d600}}
+@keyframes wave{0%,50%,100%{transform:none}62%{transform:rotate(-20deg)}78%{transform:rotate(16deg)}}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+#magic{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+@media(max-width:1000px){#scene .brief:first-child{padding-right:150px}.sleuth{right:14px;width:124px}}
+@media(max-width:620px){#scene .brief:first-child{padding-right:0}#scene h1{padding-right:104px}.sleuth{width:92px;right:0;top:-16px;bottom:auto}.tape{font-size:14px}}
 #say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100vw - 36px));background:var(--ink);color:#fff;padding:14px 20px;border-radius:16px;z-index:5}
-@media(max-width:760px){#scene .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.phone{grid-column:1;grid-row:auto}}
+@media(max-width:1000px){#scene .in{grid-template-columns:minmax(0,1fr)}#book{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}#book{grid-template-columns:minmax(0,1fr)}.tablet{padding:13px;border-radius:30px}.tablet::before{top:4px}.scr{padding:10px 14px}.scr .wide{width:calc(100% + 45px)}}
 </style>
-<section id="scene" class="band" hidden><div class="in">
+<section id="scene" class="band" hidden><div class="tape" aria-hidden="true"><span>CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; </span></div><div class="in">
 <div class="brief">
 <h1 tabindex="-1">Search the crime scene</h1>
-<p>This is the meeting page Mykola saw. Ten things on it are wrong. Some are clues, some are just silly. Tap anything that looks suspicious.</p>
+<p>This is the meeting page Mykola saw. Ten things on it are wrong. Some you can see. Others only show up when you use the app, so tap everything.</p>
+<svg class="sleuth" viewBox="-66 -196 160 200" aria-hidden="true" color="#9a86d6"><use href="#legs"/><use href="#armL"/><use href="#torso"/><use href="#hat"/><g class="lens"><path d="M36-92Q50-94 58-104" fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round"/><path d="M52-94L62-114" stroke="#6a5fa8" stroke-width="7" stroke-linecap="round"/><circle cx="69" cy="-133" r="19" fill="#fff" fill-opacity=".55" stroke="#25223a" stroke-width="4.500"/><path d="M58-138Q61-146 69-147" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></g></svg>
 </div>
-<div class="phone"><button id="crawl" data-id="live" aria-label="Something small is walking on the phone"><svg viewBox="-66 -190 132 194" aria-hidden="true"><use href="#bug"/></svg></button>
+<div class="tablet"><button id="crawl" data-id="live" aria-label="Something small is walking on the tablet"><svg viewBox="-66 -190 132 194" aria-hidden="true"><use href="#bug"/></svg></button>
 <div class="scr" id="scr">
-<div class="bar"><button data-id="clock">25:61</button><button data-ok="A full signal. Suspiciously lucky, but not a bug.">5G</button></div>
+<div class="bar"><button data-ok="The clock is right. The release is getting close.">17:20</button><button data-ok="A full signal. Suspiciously lucky, but not a bug.">5G</button></div>
+<div class="cols"><div>
 <button class="ttl" data-ok="The title matches the calendar invite. It has an alibi.">Launch planning</button>
 <div class="meta"><button data-ok="Three guests were invited: Mariia, Oleh and Mykola. That checks out.">3 guests</button><button data-id="len">Length: −42 min</button></div>
 <button class="sum" data-ok="The summary says Mykola is staying. So why does Mykola say he quit? Keep reading."><b>Summary</b><br>Mykola will lead the launch in March.</button>
+<button class="wait" data-id="load"><b>Action items</b><span><i></i>Loading...</span></button>
 <button class="say" data-ok="Mariia lost her connection soon after this. Worth remembering."><b>10:05 Mariia</b>I'm on a train, I may drop off.</button>
 <button class="say" data-ok="That sounds like Mykola. Nothing wrong here."><b>10:12 Mykola</b>I'd love to lead the March launch!</button>
 <button class="say" data-id="voice"><b>10:16 Mykola</b>I'm resigning. Friday is my last day.</button>
 <button class="say" data-id="voice"><b>10:17 Unknown speaker</b>Oleh, no! Who will water the plants?</button>
+</div><div>
+<button class="save" data-id="save"><b id="sv">Save notes</b><small>Last saved: never</small></button>
 <button class="pill" data-id="key">cta.share_notes</button>
 <button class="pill wide" data-id="edge">Export meeting notes as a document</button>
 <button class="del" data-id="yes">Delete all your notes?<br><i>Yes</i><i>Also yes</i></button>
 <button class="nxt" data-id="date"><b>Next meeting</b><br>Monday, 30 February, 10:00</button>
 <button class="pay" data-id="price"><b>Murmur Pro, $4.99 a month</b>Start my plan<br><small>You will be charged $9.99 a month.</small></button>
-<div class="tabs"><button data-ok="This tab opens notes. We are on notes. No crime.">Notes</button><button data-id="typo">Calender</button><button data-ok="Settings are clean. I checked twice.">Settings</button></div>
+</div></div>
+<div class="tabs"><button data-ok="This tab opens notes. We are on notes. No crime.">Notes</button><button data-ok="The tab itself works. The date above it is another story.">Calendar</button><button data-ok="Settings are clean. I checked twice.">Settings</button></div>
 </div></div>
 <div class="brief">
-<h2 id="count">Casebook: 0 of 10</h2>
-<ol id="book"></ol>
-<div class="row"><button class="btn" id="hint">Give me a hint</button><a class="btn" id="next" href="#suspects">Go to the suspects</a></div>
+<div class="note"><h2 id="count">Casebook: 0 of 10</h2>
+<div id="dots" aria-hidden="true"></div><p id="none">Every bug you find goes here.</p>
+<ol id="book"></ol></div>
+<div class="row"><button class="btn gleam" id="hint"><svg viewBox="0 0 40 40" aria-hidden="true"><g class="wand"><path d="M7 33L23 17" stroke="#25223a" stroke-width="5" stroke-linecap="round"/><path d="M20 20L23 17" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M27 3L29.500 10L36.500 12.500L29.500 15L27 22L24.500 15L17.500 12.500L24.500 10Z" fill="#51449f"/></g><g fill="#fff"><path class="tw" d="M10 6L11.500 10L15.500 11.500L11.500 13L10 17L8.500 13L4.500 11.500L8.500 10Z"/><path class="tw" d="M35 24L36 27L39 28L36 29L35 32L34 29L31 28L34 27Z"/><path class="tw" d="M24 29L25 31.500L27.500 32.500L25 33.500L24 36L23 33.500L20.500 32.500L23 31.500Z"/></g></svg>Give me a hint</button><a class="btn" id="next" href="#suspects">Go to the suspects</a></div>
 </div>
 </div></section>
 <div id="say" role="status" hidden></div>
+<canvas id="magic" aria-hidden="true" hidden></canvas>
 
 <style>
 #suspects{background:var(--blush)}
@@ -160,22 +220,38 @@ button{font:inherit;color:inherit;cursor:pointer}
 .todo{opacity:0}.caret{display:inline-block;width:2px;height:1em;margin-right:-2px;background:var(--iris);vertical-align:-.12em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-#line button{background:#ffffffb0;border:1px solid transparent;border-radius:20px;padding:18px 12px 20px;display:grid;gap:4px;align-content:start;justify-items:center;text-align:center;transition:background .2s}
+#line button{background:#ffffffb0;border:1px solid transparent;border-radius:20px;padding:18px 12px 20px;display:grid;gap:4px;align-content:start;justify-items:center;text-align:center;grid-template-rows:auto auto auto 1fr;transition:background .2s}
 #line button:not(:disabled):hover{background:#fff;border-color:var(--ink)}#line button:disabled{cursor:default;color:var(--ink)}
-#line svg{width:100%;max-width:150px;height:150px}#line b{font-size:18px;line-height:1.25}#line span{font-size:15px}
-#line .no svg{opacity:.3}#line .no{background:none;border:1px dashed #25223a55}
+#line svg{width:100%;max-width:150px;height:150px}#line b{font-size:18px;line-height:1.25}#line .d{font-size:15px}
+#line .no{background:#e4f1e8;border:1px dashed #4f8a66}#line .no span.d,#line .yes span.d{justify-self:center;align-self:start;font-weight:700;font-size:14px;border:2px solid;border-radius:6px;padding:2px 9px;margin-top:4px;transform:rotate(-4deg);color:#2f6b48}#line .yes span.d{color:#b83a5e}
+#line .bub{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:6px 12px;min-height:38px;display:grid;place-items:center;align-self:end;font:700 20px/1.05 Caveat,"Segoe Print",cursive;margin-bottom:8px}
+#line .bub::after{content:"";position:absolute;left:50%;bottom:-7px;width:11px;height:11px;margin-left:-6px;background:#fff;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#line svg{overflow:visible}#line .mv{transform-origin:0 -4px}
+#line .shy .mv{animation:shy .16s linear infinite alternate}@keyframes shy{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+#line .mad .mv{animation:mad 1.8s ease-in-out infinite alternate}@keyframes mad{from{transform:none}to{transform:scale(1.04,.97)}}
+#line .sad .mv{animation:sad 1.5s ease-in-out infinite alternate}@keyframes sad{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(1.5px)}}
+#line .wow .mv{animation:wow 2.4s ease-in-out infinite}@keyframes wow{0%,70%,100%{transform:none}80%{transform:translateY(-7px)}}
+#line .joy .mv{animation:joy .7s ease-in-out infinite alternate}@keyframes joy{from{transform:none}to{transform:translateY(-6px)}}
+.drop{animation:drop 1.5s ease-in infinite}.drop.b{animation-delay:-.75s}@keyframes drop{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 #line .yes{background:#fff;border:2px solid var(--iris)}
 #solved{display:grid;gap:28px}.card.g{display:grid;gap:18px}
-.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center;background:var(--sage);border-radius:16px;padding:20px 0;overflow:hidden}
-.stage>div{display:grid;gap:10px;justify-items:center}.face{width:78px;height:78px;font-size:16px;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:700;transition:opacity .5s}
-.stage small{font-size:14px;line-height:1.3;min-height:38px;padding:0 6px}
-.tag{background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;font-weight:600;font-size:15px;transition:transform .9s,opacity .5s}
-.slot{width:100%;position:relative}.slot em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;opacity:0;transition:opacity .5s .7s}
-.gone .p .face,.gone .p .tag{opacity:0}.gone .m{transform:translateX(-100%)}.slot .m,.slot .t0{display:block;width:100%;transition:transform .9s,opacity .5s}.gone .slot em{opacity:1}
-.tag{display:inline-block}
+.rep{gap:22px!important}.rep ol,.rep ul{margin:8px 0 0;padding-left:22px}.rep li{margin:6px 0}.rep .ae p{margin-top:6px}
+.tt{font-weight:700;font-size:20px;line-height:1.4;max-width:none}.tt span{color:var(--iris);white-space:nowrap}
+.ae{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ae>div{border-radius:14px;padding:16px 20px;background:var(--sage)}.ae>div:first-child{background:var(--blush)}
+.tn{background:#f4f1f9;border-radius:14px;padding:16px 20px}.tn code{font:600 14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#fff;border-radius:5px;padding:2px 6px}
+@media(max-width:620px){.ae{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--sage);border-radius:16px;padding:20px 12px;overflow:hidden;display:grid;gap:12px;text-align:center}
+.stage h3{font-size:16px}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.trio>div{display:grid;gap:10px;justify-items:center;align-content:start}
+.stage hr{width:100%;border:0;border-top:1.5px dashed #25223a44;margin:4px 0}
+.face{width:78px;height:78px;font-size:16px;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:700;transition:opacity .5s}
+.stage small{font-size:15px;line-height:1.3;min-height:58px;padding:0 5px}
+.gone .p .face{opacity:.35;background:none;border:2px dashed var(--ink)}
+.slot{position:relative;min-height:40px}.slot em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px;color:#a02b50;opacity:0;transition:opacity .4s .8s}.gone .slot em{opacity:1}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:7px 13px;font-weight:600;font-size:15px;transition:background .4s .8s}
+.m{display:block;width:100%;transition:transform .9s,opacity .4s}.gone .m{transform:translateX(-100%)}.gone .m.out{opacity:0;transition:transform .9s,opacity .4s .6s}.gone .t0{opacity:0}.t0{transition:opacity .4s}.gone .bad{background:#a02b50}
 dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px}dt{font-weight:700}dd{margin:0}
 @media(max-width:760px){#line{grid-template-columns:repeat(2,minmax(0,1fr))}#line svg{height:110px}}
-@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
+@media(max-width:480px){.stage small{min-height:80px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
 </style>
 <section id="suspects" class="band" hidden><div class="in">
 <div class="brief"><h1 tabindex="-1">Why did the app say Mykola quit?</h1>
@@ -185,20 +261,25 @@ dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px
 <div id="solved" hidden>
 <div class="card g"><h2 id="how" tabindex="-1">See how it happened</h2>
 <div class="stage" id="stage">
-<div class="p"><div class="face">Mariia</div><small>"I may drop off."</small><div class="slot"><span class="t0"><span class="tag">Mariia</span></span></div></div>
-<div><div class="face">Oleh</div><small>"I'm resigning."</small><div class="slot"><span class="m"><span class="tag">Oleh</span></span></div></div>
-<div><div class="face">Mykola</div><small>"Oleh, no!"</small><div class="slot"><span class="m"><span class="tag">Mykola</span></span><em>Unknown</em></div></div>
+<h3>Who is really talking</h3>
+<div class="trio"><div class="p"><div class="face">Mariia</div><small id="q0"></small></div><div><div class="face">Oleh</div><small id="q1"></small></div><div><div class="face">Mykola</div><small id="q2"></small></div></div>
+<hr><h3>Name the app writes</h3>
+<div class="trio"><div class="slot"><span class="t0"><span class="tag">Mariia</span></span></div><div class="slot"><span class="m out"><span class="tag">Oleh</span></span></div><div class="slot"><span class="m"><span class="tag bad">Mykola</span></span><em>Unknown speaker</em></div></div>
 </div>
 <p id="cap" role="status"></p><div class="row"><button class="btn go" id="leave"></button></div></div>
-<div class="card g"><h2>The bug report we send</h2>
-<dl><dt>Problem</dt><dd>The notes show the wrong name after someone leaves the call.</dd>
-<dt>To repeat it</dt><dd>Start a call with three people. The first one leaves. The other two talk. Open the notes.</dd>
-<dt>Expected</dt><dd>Oleh's words appear under Oleh.</dd>
-<dt>Actual</dt><dd>Oleh's words appear under Mykola.</dd>
-<dt>Likely cause</dt><dd>When a person leaves, the name tags move over by one. The voices don't.</dd></dl></div>
+<div class="card g rep"><h2>The bug report we send</h2>
+<p class="tt"><span>[BUG]</span> <span>[iPadOS]</span> <span>[Build 1.1.1]</span> Wrong speaker names are shown in the notes when a participant leaves the call</p>
+<div><h3>Steps to reproduce</h3><ol><li>Start a call with three people: Mariia, Oleh and Mykola.</li><li>Mariia leaves the call.</li><li>Oleh speaks, then Mykola speaks.</li><li>End the call and open the notes.</li></ol></div>
+<div class="ae"><div><h3>Actual result</h3><p>Oleh's words are shown under Mykola's name. Mykola's words are shown under "Unknown speaker".</p></div>
+<div><h3>Expected result</h3><p>Each person's words are shown under their own name.</p></div></div>
+<div class="tn"><h3>Technical notes</h3><ul>
+<li><b>Likely cause:</b> the speaker list is renumbered when someone leaves, but the audio keeps the old speaker numbers.</li>
+<li><b>Before:</b> <code>0 Mariia, 1 Oleh, 2 Mykola</code> <b>After:</b> <code>0 Oleh, 1 Mykola</code>. Voice 1 is still Oleh, but the name is now Mykola.</li>
+<li><b>Scope:</b> not reproduced when everyone stays until the end of the call.</li>
+<li><b>Suggestion:</b> link each voice to a permanent speaker ID, not to a position in the list.</li></ul></div></div>
 <div class="card g"><h2>One last decision. The release is in five minutes.</h2>
 <div class="row" id="call"><button class="btn" data-c="ship">Ship it</button><button class="btn" data-c="hold">Hold the release</button></div>
-<p id="after" role="status" hidden></p>
+<p id="after" role="status" style="white-space:pre-line" hidden></p>
 <div class="row"><a class="btn go" id="close" href="#cv" hidden>Close the case and meet Yuliia</a></div></div>
 </div>
 </div></section>
@@ -216,7 +297,7 @@ dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px
 details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)}summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:18px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;font-weight:400}details[open] summary::after{content:"\2212"}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;padding:8px 0 24px}.tools p{font-size:16px;margin-top:4px}
 .bye{background:var(--sage)}#cv .bye .in{gap:18px}
-@media(max-width:760px){.duo,.two{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:120px;grid-row:1}}
+@media(max-width:760px){.duo,.two{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);position:relative}.hero svg{position:absolute;right:0;top:0;width:78px}.hero .stamp,.hero h1{margin-right:92px}}
 @media(max-width:480px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="cv" hidden>
@@ -225,7 +306,7 @@ details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)
 <div class="stamp" id="stamp" hidden></div>
 <h1 tabindex="-1">Yuliia Chemen, QA engineer</h1>
 <ul class="plat"><li>Web</li><li>iOS</li><li>macOS</li></ul>
-<p>I do many types of testing: functional, regression, smoke, exploratory, usability, localization, performance and payments.</p>
+<p>I do many types of testing: functional, API, regression, smoke, exploratory, usability, localization, performance and payments.</p>
 <div class="row"><a class="btn go" id="pdf" href="CV_Chemen_Yuliia.pdf" download>Download CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/yuliia-chemen-32a427293/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://t.me/Che_Yuliia" target="_blank" rel="noopener">Telegram</a><a class="btn" href="mailto:ychemen12@gmail.com">ychemen12@gmail.com</a></div>
 </div><svg viewBox="-60 -195 120 200" aria-hidden="true" color="#9a86d6"><use href="#bug"/><use href="#hat"/></svg></div>
 <div class="duo">
@@ -262,11 +343,14 @@ details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)
 <style>
 dialog{border:0;border-radius:24px;padding:0;background:var(--white);color:var(--ink);width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
 dialog::backdrop{background:#25223a99}
+.net{border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:10px}.net code{font:600 14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.req{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#ns{border-radius:6px;padding:3px 9px;background:#d9eddf;color:#235c3b}#ns.err{background:#f9dbe1;color:#9b2145}.net .body{background:#f4f1f9;border-radius:8px;padding:8px 12px}
 dialog>div{padding:28px;display:grid;gap:18px}dialog .real{background:var(--lav);border-radius:16px;padding:18px 20px;display:grid;gap:6px}
 </style>
 <dialog id="card" aria-labelledby="ct"><div>
 <h2 id="ct"></h2>
-<dl><dt>Expected</dt><dd id="ce"></dd><dt>Actual</dt><dd id="ca"></dd></dl>
+<dl><dt>Actual</dt><dd id="ca"></dd><dt>Expected</dt><dd id="ce"></dd></dl>
+<div class="net" id="net"><h3>Behind the screen</h3><p class="req"><code id="nq"></code><code id="ns"></code></p><code class="body" id="nb"></code><p id="nx"></p></div>
 <div class="real"><h3 id="ch"></h3><p id="cr"></p></div>
 <button class="btn go" id="ok"></button>
 </div></dialog>
@@ -274,50 +358,64 @@ dialog>div{padding:28px;display:grid;gap:18px}dialog .real{background:var(--lav)
 <script>
 {
 const $=i=>document.getElementById(i);
-// Edit the ten bugs here: t title, e expected, a actual, h hint, r Yuliia's experience OR j a joke
+// Edit the ten bugs here: t title, e expected, a actual, h hint, r Yuliia's experience OR j a joke, api [request, answer, data, plain explanation]
 const BUGS=[
-{id:'voice',t:'The false resignation',e:'Each line shows who really said it.',a:'The 10:16 line has Mykola\'s name, but he never said it. The 10:17 line has no name at all. Both lines are one bug.',r:'At Spellar I check AI transcription accuracy and speaker logic in an AI meeting assistant.',h:'Look at who is speaking at 10:16 and 10:17. These two lines share one bug.'},
-{id:'live',t:'An actual bug',e:'No insects on the phone.',a:'One insect on the phone.',j:'Finally, one you can catch by hand. It will be released outside, not to production.',h:'See the little green beetle on the left edge of the phone? It is a real bug. Tap it to catch it.'},
+{id:'voice',t:'The false resignation',e:'Each line shows who really said it.',a:'The 10:16 line has Mykola\'s name, but he never said it. The 10:17 line has no name at all. Both lines are one bug.',r:'I test AI transcription accuracy and speaker logic, so every word gets the right name.',h:'Look at who is speaking at 10:16 and 10:17. These two lines share one bug.'},
+{id:'live',t:'An actual bug',e:'No insects on the tablet.',a:'One insect on the tablet.',j:'Finally, one you can catch by hand. It will be released outside, not to production.',h:'See the little green beetle on the left edge of the tablet? It is a real bug. Tap it to catch it.'},
 {id:'price',t:'The five-dollar surprise',e:'The offer and the charge match.',a:'The offer says $4.99. The charge is $9.99.',r:'I tested paywalls, checkout and in-app purchases with Stripe, Solidgate and RevenueCat. That included Apple Pay, Google Pay, card payments and different types of declines.',h:'Read the small print on the price.'},
-{id:'clock',t:'Overtime',e:'A day has 24 hours.',a:'It is 25:61.',j:'The only clock that truly understands release day.',h:'What time is it on this phone?'},
-{id:'edge',t:'A button on the run',e:'The button fits inside the screen.',a:'It sticks out past the edge of the phone.',r:'I test layouts on different devices and screen sizes. On the web I use DevTools, BrowserStack and TestMu AI (formerly LambdaTest). For iOS I use the simulator in Xcode.',h:'Something is trying to escape the phone.'},
+{id:'save',t:'The button that lied',e:'If saving fails, the app says so.',a:'The app says "Saved", but nothing was saved.',api:['POST /meetings/1587/notes','500 Server Error','','The server failed to save the notes. The app didn\'t check the answer and said "Saved" anyway.'],r:'I do basic API testing in Postman to check that the server gives the right answer.',h:'One button makes a promise. Try to save the notes, then look at the small text next to it.'},
+{id:'edge',t:'A button on the run',e:'The button fits inside the screen.',a:'It sticks out past the edge of the tablet.',r:'I test layouts on different devices and screen sizes. On the web I use DevTools, BrowserStack and TestMu AI (formerly LambdaTest). For iOS I use the simulator in Xcode.',h:'Something is trying to escape the tablet.'},
 {id:'yes',t:'No way out',e:'You can say no.',a:'Your choices are "Yes" and "Also yes".',j:'Very confident design. Goodbye, notes.',h:'One question gives you no real choice.'},
-{id:'date',t:'A day that does not exist',e:'A real calendar date.',a:'The next meeting is on 30 February.',r:'At Spellar I test calendar integrations, the browser extension, onboarding and system permissions.',h:'Check your calendar for the next meeting.'},
-{id:'len',t:'A meeting that ran backwards',e:'Length is zero or more.',a:'The meeting lasted −42 minutes.',j:'You got 42 minutes of your life back. Users may not even report this one.',h:'How long was this meeting?'},
+{id:'date',t:'A day that does not exist',e:'A real calendar date.',a:'The next meeting is on 30 February.',r:'I test calendar integrations, browser extensions, onboarding and system permissions.',h:'Check your calendar for the next meeting.'},
+{id:'len',t:'A meeting that ran backwards',e:'The meeting lasted 42 minutes. If the data is wrong, the app shows no length instead of a negative one.',a:'The meeting lasted −42 minutes.',api:['GET /meetings/1587','200 OK','{ "start": "10:42", "end": "10:00" }','The server mixed up the start and the end. The app did the math without checking the data.'],r:'I trace likely root causes and add technical notes to bug reports, so developers get a clear starting point.',h:'How long was this meeting?'},
 {id:'key',t:'A button that speaks code',e:'The button says "Share notes".',a:'It shows its internal name, cta.share_notes.',r:'I test localization and UI consistency, and review designs in Figma to catch problems early.',h:'One button is not written in English.'},
-{id:'typo',t:'One wrong letter',e:'Calendar.',a:'Calender.',j:'Five people approved this screen. Nobody read it.',h:'Read the bottom tabs letter by letter.'}];
+{id:'load',t:'The endless wait',e:'With no action items, the app says "No action items yet".',a:'It keeps loading forever.',api:['GET /meetings/1587/tasks','200 OK','[ ]','The server did answer: the list is empty. The app doesn\'t know how to show an empty list, so it keeps waiting.'],r:'I look beyond bugs. I use my product mindset to spot moments that confuse users and suggest UI and UX improvements.',h:'Something on this page has been loading for a very long time.'}];
 const SUS=[
-{n:'Bad Microphone',d:'Records poor sound',c:'#86b79b'},
-{n:'Wrong Words',d:'Writes words nobody said',c:'#e79aa8'},
-{n:'Wrong Guests',d:'Lets strangers into the call',c:'#7fb0d3'},
-{n:'Mixed-up Names',d:'Puts the wrong name on a line',c:'#9a86d6',hat:1}];
+{n:'Bad Microphone',m:'shy',q:'I hear just fine!',o:'Phew! Thank you!',d:'Records poor sound',c:'#86b79b'},
+{n:'Wrong Words',m:'mad',q:'How dare you!',o:'I accept apologies.',d:'Writes words nobody said',c:'#e79aa8'},
+{n:'Wrong Guests',m:'sad',q:'I would never...',o:'You believed me!',d:'Lets strangers into the call',c:'#7fb0d3'},
+{n:'Mixed-up Names',m:'wow',q:'Who? Me?',o:'Okay, okay! It was me!',d:'Puts the wrong name on a line',c:'#9a86d6',hat:1}];
+// Faces: four ways to look innocent, then happy when cleared and caught when guilty
+const HEAD='<ellipse cy="-134" rx="29" ry="23" fill="#25223a"/>',eye=(x,y,rx,ry,px,py,pr)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><circle cx="${x+px}" cy="${y+py}" r="${pr}" fill="#25223a"/>`,
+  line=(d,c='#fff',w=2.6)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,drip=(x,y,b='')=>`<path class="drop ${b}" d="M${x} ${y}Q${x+5} ${y+8} ${x} ${y+10}Q${x-5} ${y+8} ${x} ${y}Z" fill="#6fb7e6"/>`;
+const FACE={
+  shy:HEAD+eye(-11,-137,8,8.5,1,-3,3.4)+eye(11,-137,8,8.5,1,-3,3.4)+line('M-19-146L-9-151M19-146L9-151')+line('M-8-121Q-5-124-2-121T4-121T8-122')+drip(33,-150),
+  mad:HEAD+'<path d="M-20-141L-3-135A8.500 8.500 0 0 1-20-133ZM20-141L3-135A8.500 8.500 0 0 0 20-133Z" fill="#fff"/><circle cx="-9" cy="-134" r="3.300" fill="#25223a"/><circle cx="9" cy="-134" r="3.300" fill="#25223a"/>'+line('M-22-146L-4-139M22-146L4-139','#f7b6c4',3.4)+line('M-6-118Q0-124 6-118')+'<g fill="#f28ca3"><circle cx="-20" cy="-124" r="4"/><circle cx="20" cy="-124" r="4"/></g>',
+  sad:HEAD+eye(-11,-137,9.5,10,0,1,6)+eye(11,-137,9.5,10,0,1,6)+'<g fill="#fff"><circle cx="-13" cy="-139" r="2.500"/><circle cx="9" cy="-139" r="2.500"/><circle cx="-9" cy="-133" r="1.400"/><circle cx="13" cy="-133" r="1.400"/></g>'+line('M-21-147L-10-152M21-147L10-152')+line('M-6-118Q0-125 6-118')+drip(-15,-128)+drip(15,-128,'b'),
+  wow:HEAD+eye(-11,-138,10.5,11,0,0,3)+eye(11,-138,10.5,11,0,0,3)+'<ellipse cy="-119" rx="4" ry="5" fill="#f7b6c4"/>',
+  joy:HEAD+line('M-18-134Q-11-144-4-134M4-134Q11-144 18-134','#fff',3.4)+'<path d="M-8-125Q0-113 8-125Z" fill="#f7b6c4"/><g fill="#f28ca3"><ellipse cx="-20" cy="-126" rx="4.500" ry="3"/><ellipse cx="20" cy="-126" rx="4.500" ry="3"/></g>',
+  oops:HEAD+eye(-11,-138,9.5,10,-5,1,3.2)+eye(11,-138,9.5,10,-5,1,3.2)+'<rect x="-11" y="-124" width="22" height="8" rx="3" fill="#fff"/>'+line('M-11-120H11M-5-124V-116M0-124V-116M5-124V-116','#25223a',1.3)+drip(33,-150)+drip(-33,-144,'b')};
 const CLUES=[
 {t:'I played the recording. The sound is loud and clear.',s:0,ok:'Right. The sound is fine, so the microphone is innocent.',no:'This clue is about sound. Who is accused of poor sound?'},
 {t:'Someone really did say "I\'m resigning". The words in the notes are correct.',s:1,ok:'Right. The words are real, so they were written down correctly.',no:'This clue is about words. Who is accused of getting words wrong?'},
 {t:'Mariia, Oleh and Mykola were invited. Only those three joined.',s:2,ok:'Right. There were no strangers in the call.',no:'This clue is about who was in the call. Who is accused of that?'}];
 const N=BUGS.length,fresh=()=>({found:[],step:0,solved:false,left:false,call:''});
-let s=fresh(),fb='',good=true,timer,typing;
-const cards=[...document.querySelectorAll('.phone button')];
+let just='',saving=false,s=fresh(),fb='',good=true,timer,typing;
+const cards=[...document.querySelectorAll('.tablet button')];
 
 const draw=()=>{
-  cards.forEach(b=>b.classList.toggle('found',s.found.includes(b.dataset.id)));
+  if(!saving)$('sv').textContent=s.found.includes('save')?'Saved!':'Save notes';
+  const seen={};cards.forEach(b=>{const n=s.found.indexOf(b.dataset.id);b.classList.toggle('found',n>=0);
+    b.classList.toggle('first',n>=0&&!seen[n]);if(n>=0)seen[n]=1});
+  $('dots').innerHTML=BUGS.map((b,i)=>`<i class="${i<s.found.length?'y':''}"></i>`).join('');$('none').hidden=!!s.found.length;
   $('count').textContent=`Casebook: ${s.found.length} of ${N}`;
-  $('book').innerHTML=BUGS.map(b=>s.found.includes(b.id)?`<li class="y"><button data-b="${b.id}">${b.t}</button></li>`:'<li>Not found yet</li>').join('');
+  $('book').innerHTML=[...s.found].reverse().map(id=>`<li class="${id===just?'new':''}"><button data-b="${id}">${BUGS.find(b=>b.id===id).t}</button></li>`).join('');
   const all=s.found.length===N;$('hint').hidden=all;$('next').classList.toggle('go',all);
   const c=CLUES[s.step];
   $('clue').innerHTML=(fb?`<p class="fb${good?'':' bad'}">${fb}</p>`:'')+(s.solved?`<p class="k">Case solved</p><h2>It was Mixed-up Names</h2><p>Oleh is the one who resigned. The app put Mykola's name on his words.</p>`
     :c?`<p class="k">Clue ${s.step+1} of 3</p><h2>${c.t}</h2><p>Which suspect does this prove innocent? Tap them.</p>`
     :`<p class="k">All clues used</p><h2>Only one suspect is left</h2><p>Tap the guilty one.</p>`);
-  $('line').innerHTML=SUS.map((x,i)=>{const no=i<s.step;return`<button data-s="${i}" ${no||s.solved?'disabled':''} class="${no?'no':s.solved?'yes':''}"><svg viewBox="-60 -195 120 200" aria-hidden="true" color="${x.c}"><use href="#bug"/>${x.hat?'<use href="#hat"/>':''}</svg><b>${x.n}</b><span>${no?'Innocent':s.solved?'Guilty':x.d}</span></button>`}).join('');
+  $('line').innerHTML=SUS.map((x,i)=>{const no=i<s.step,end=no||s.solved,m=no?'joy':s.solved?'oops':x.m;return`<button data-s="${i}" ${end?'disabled':''} class="${m} ${no?'no':s.solved?'yes':''}"><span class="bub">${end?x.o:x.q}</span><svg viewBox="-60 -195 120 200" aria-hidden="true" color="${x.c}"><g class="mv"><use href="#bug"/>${FACE[m]}${x.hat?'<use href="#hat"/>':''}</g></svg><b>${x.n}</b><span class="d">${no?'Innocent':s.solved?'Guilty':x.d}</span></button>`}).join('');
   $('solved').hidden=!s.solved;
   $('stage').classList.toggle('gone',s.left);
+  (s.left?['Left the call','"I\'m resigning."','"Oleh, no!"']:['"I may drop off."','(listening)','"I\'d love to lead the March launch!"']).forEach((q,i)=>$('q'+i).textContent=q);
   $('leave').textContent=s.left?'Show it again':'Mariia leaves the call';
-  $('cap').textContent=s.left?"The name tags moved over by one, but the people didn't. Now Oleh talks and the app writes Mykola. Mykola talks and the app has no name for him.":'At first, everyone has the right name tag. Then Mariia loses her connection.';
+  $('cap').textContent=s.left?"When Mariia left, the app moved every name tag one place to the left. So Oleh's words got Mykola's tag, and Mykola's own words got no name at all.":'Before 10:14, every name is right. Then Mariia loses her connection.';
   $('after').hidden=$('close').hidden=!s.call;
-  $('after').textContent=s.call==='hold'?"I'd make the same call. Notes that say the wrong person quit can do real harm. I'd fix it, test the call again with people leaving and coming back, and then release."
+  $('after').textContent=s.call==='hold'?"I'd make the same call. Notes that say the wrong person quit can do real harm. It's better to let the developers fix it first. Then I'd retest the fix, run a short smoke test, and after that we can release.\n\n(And no, QA isn't the villain who loves blocking releases. QA just sees the risks early, and fixing a bug now is better than leaving it for users to find.)"
     :s.call?"Risky, detective. By morning there could be many more Mykolas. I'd hold the release: notes that say the wrong person quit can do real harm.":'';
   document.querySelectorAll('#call button').forEach(b=>b.classList.toggle('go',b.dataset.c===s.call));
-  $('stamp').hidden=!s.solved;$('stamp').textContent=`Case closed, ${s.found.length} of ${N} bugs found`;
+  $('stamp').hidden=!s.solved;$('stamp').textContent=`Case closed! ${s.found.length} of ${N} bugs found. ${s.found.length===N?'Great job, detective!':'Nice work, detective!'}`;
   window.claude?.hot?.snapshot?.(()=>s);
 };
 // Types the given elements one after another; the full text keeps its space, so nothing jumps
@@ -334,20 +432,42 @@ const show=focus=>{
   $('over').hidden=v==='start';$('say').hidden=true;if($('card').open)$('card').close();
   if(focus){scrollTo(0,0);document.querySelector(`#${v} h1`).focus({preventScroll:true})}
 };
+// Magic for the hint: sparkles fly from the wand to the place to look at, then flash around it
+const spell=(from,to)=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('magic'),x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,R=Math.random,cols=['#ff8fb0','#8f78ea','#5fb0ea','#ffffff','#d58be0'];
+  c.hidden=false;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const x0=from.left+28,y0=Math.max(-20,Math.min(H+20,from.top+from.height/2));
+  const ps=Array.from({length:150},(_,i)=>{const b=to[i%to.length],side=R()*4|0,u=R();
+    return{x1:b.left+(side<2?u*b.width:side===2?0:b.width),y1:b.top+(side>1?u*b.height:side?b.height:0),w:R()*.55,f:.75+R()*.35,e:.5+R()*.7,s:3+R()*7,bx:(R()-.5)*160,by:-60-R()*140,c:cols[R()*5|0],a:R()*6.3}});
+  const t0=performance.now(),id=spell.id=(spell.id||0)+1;
+  const step=()=>{if(id!==spell.id)return;const T=(performance.now()-t0)/1000;x.clearRect(0,0,W,H);let on=false;
+    for(const p of ps){const q=T-p.w;if(q<0){on=true;continue}if(q>p.f+p.e)continue;on=true;
+      const k=Math.min(1,q/p.f),e=k*k*(3-2*k),m=4*e*(1-e),over=Math.max(0,q-p.f)/p.e;
+      const X=x0+(p.x1-x0)*e+p.bx*m*.6,Y=y0+(p.y1-y0)*e+p.by*m*.6-over*10,z=p.s*(1-over)*(.6+.4*Math.sin(T*14+p.a));
+      x.globalAlpha=1-over;x.fillStyle=p.c;x.beginPath();x.moveTo(X,Y-z);x.quadraticCurveTo(X,Y,X+z,Y);x.quadraticCurveTo(X,Y,X,Y+z);x.quadraticCurveTo(X,Y,X-z,Y);x.quadraticCurveTo(X,Y,X,Y-z);x.fill()}
+    x.globalAlpha=1;if(on)requestAnimationFrame(step);else c.hidden=true};
+  step()};
 const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('say').hidden=true,5000)};
 const open=id=>{
   const b=BUGS.find(x=>x.id===id);$('say').hidden=true;
   $('ct').textContent=b.t;$('ce').textContent=b.e;$('ca').textContent=b.a;$('cr').textContent=b.r||b.j;
+  $('net').hidden=!b.api;if(b.api){const[q,st,d,why]=b.api;$('nq').textContent=q;$('ns').textContent=st;$('ns').className=st[0]==='5'?'err':'';$('nb').textContent=d;$('nb').hidden=!d;$('nx').textContent=why}
   $('ch').textContent=b.r?'From my real work':'Detective\'s note';
   $('ok').textContent=s.found.length===N?'All ten found. To the suspects':`Keep searching, ${s.found.length} of ${N} found`;$('card').showModal();
 };
-document.querySelector('.phone').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelector('.tablet').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ok)return say(b.dataset.ok);
-  if(!s.found.includes(b.dataset.id))s.found.push(b.dataset.id);draw();open(b.dataset.id)};
+  // the Save button acts first: it says "Saved", and only then the case card opens
+  if(b.dataset.id==='save'&&!s.found.includes('save')){if(saving)return;saving=true;$('sv').textContent='Saving...';
+    setTimeout(()=>$('sv').textContent='Saved!',700);setTimeout(()=>{saving=false;if($('scene').hidden||$('card').open)return $('sv').textContent='Save notes';s.found.push(just='save');draw();open('save')},1900);return}
+  if(!s.found.includes(b.dataset.id)){s.found.push(b.dataset.id);just=b.dataset.id}draw();open(b.dataset.id)};
 $('book').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.b)};
+$('card').addEventListener('close',()=>{if(just){draw();just=''}});
 $('ok').onclick=()=>{$('card').close();if(s.found.length===N)location.hash='suspects'};
-$('hint').onclick=()=>{const b=BUGS.find(x=>!s.found.includes(x.id));if(!b)return;say(b.h);
+$('hint').onclick=()=>{const b=BUGS.find(x=>!s.found.includes(x.id));if(!b)return;say(b.h);const src=$('hint').getBoundingClientRect();
   const els=cards.filter(x=>x.dataset.id===b.id);els[0].scrollIntoView({block:'center'});
+  spell(src,els.map(e=>e.getBoundingClientRect()));
   els.forEach(el=>{el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),b.id==='live'?6000:3000)})};
 $('line').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.s,c=CLUES[s.step];
   if(c){good=i===c.s;if(good){fb=c.ok;s.step++}else fb=c.no}else{s.solved=true;fb=''}
@@ -360,7 +480,7 @@ $('over').onclick=$('again').onclick=()=>{s=fresh();fb='';draw();location.hash='
 addEventListener('hashchange',()=>show(true));
 // Glitter on the View CV button: MANY flecks inside, a few falling off it
 {
-  const c=$('glit'),x=c.getContext('2d'),MANY=420,FALL=22,still=matchMedia('(prefers-reduced-motion:reduce)');
+  const c=$('glit'),x=c.getContext('2d'),MANY=420,FALL=60,still=matchMedia('(prefers-reduced-motion:reduce)');
   const cols=['#f29ab5','#a58cf0','#7fc0ee','#e9b7a6','#c9c6dc','#d58be0','#ffffff'],R=Math.random;
   const dots=Array.from({length:MANY},()=>({u:R(),v:R(),r:.5+R()*1.1,a:R()*3,p:R()*6.3,s:1.5+R()*3.5,c:cols[R()*cols.length|0],big:R()<.05}));
   const fall=Array.from({length:FALL},()=>({u:R(),t:R(),s:.18+R()*.25,r:.7+R()*1.1,p:R()*6.3,c:cols[R()*6|0]}));
@@ -378,7 +498,36 @@ addEventListener('hashchange',()=>show(true));
   const loop=ms=>{if(still.matches)return paint(1000);if(ms-last>33){last=ms;paint(ms)}requestAnimationFrame(loop)};
   const ro=new ResizeObserver(()=>{size();paint(last||1000)});ro.observe(c);still.addEventListener?.('change',()=>requestAnimationFrame(loop));requestAnimationFrame(loop);
 }
-const start=d=>{if(d?.found){s={...fresh(),found:d.found,call:d.call||'',solved:!!d.solved,left:!!d.left,step:d.solved?3:d.step||0}}draw();show(false)};
+// Glitter that pours from the View CV button down onto the beetles (first page only)
+{
+  const c=$('dust'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)'),R=Math.random;
+  const cols=['#f29ab5','#a58cf0','#7fc0ee','#e9b7a6','#ffffff','#d58be0','#ffffff'];
+  // landing spots in the picture's own units: beetles (they catch it and it flashes), plinth tops, floor
+  const bugs=[[80,200,42],[210,120,48],[338,250,34],[466,125,52]],tops=[[80,350,46],[210,290,54],[338,376,42],[466,320,56]];
+  let W=0,H=0,from,pic,bits=[];
+  const size=()=>{if($('start').hidden)return;const d=Math.min(devicePixelRatio||1,2),o=$('start').getBoundingClientRect(),y=scrollY;
+    W=document.documentElement.clientWidth;H=o.bottom+y;c.style.height=H+'px';c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    const b=document.querySelector('.shine').getBoundingClientRect(),s=document.querySelector('.show').getBoundingClientRect();
+    from={x:b.left,y:b.bottom+y,w:b.width};pic={x:s.left,y:s.top+y,k:s.width/560}};
+  const make=early=>{const k=R(),q=R()*4|0;let u,v,hit=0;
+    if(k<.42){const b=bugs[q];u=b[0]+(R()*2-1)*b[2];v=b[1]+R()*50;hit=1}else if(k<.78){const b=tops[q];u=b[0]+(R()*2-1)*b[2];v=b[1]+(R()*2-1)*5}else{u=R()*560;v=432+R()*40}
+    const x0=from.x+8+R()*(from.w-16),y0=from.y-6,x1=pic.x+u*pic.k,y1=pic.y+v*pic.k,fall=Math.max(1.6,(y1-y0)/(95+R()*70));
+    return{x0,y0,x1,y1,fall,rest:hit?.5:1.5+R()*2.5,hit,t:early?-R()*6:-R()*.6,r:.9+R()*1.5,p:R()*6.3,w:8+R()*16,c:cols[R()*cols.length|0]}};
+  const glint=(X,Y,s)=>{x.beginPath();x.moveTo(X,Y-s);x.quadraticCurveTo(X,Y,X+s,Y);x.quadraticCurveTo(X,Y,X,Y+s);x.quadraticCurveTo(X,Y,X-s,Y);x.quadraticCurveTo(X,Y,X,Y-s);x.fill()};
+  let last=0;
+  const tick=ms=>{requestAnimationFrame(tick);const off=calm.matches||$('start').hidden||!from;c.hidden=off;if(off){last=ms;return}
+    const dt=Math.min(.05,(ms-last)/1000),T=ms/1000;last=ms;x.clearRect(0,0,W,H);
+    while(bits.length<340)bits.push(make(true));
+    bits.forEach((b,i)=>{b.t+=dt;if(b.t<0)return;const k=Math.min(1,b.t/b.fall),over=b.t-b.fall;
+      if(over>b.rest){bits[i]=make(false);return}
+      const e=k*k*(3-2*k),X=b.x0+(b.x1-b.x0)*e+Math.sin(T*1.7+b.p)*b.w*Math.sin(k*3.14),Y=b.y0+(b.y1-b.y0)*k,sp=Math.abs(Math.sin(T*(over>0?2.2:4.5)+b.p));
+      x.globalAlpha=Math.min(1,b.t*3)*(over>0?1-over/b.rest:1)*(.35+.65*sp);x.fillStyle=sp>.82?'#fff':b.c;
+      if(b.hit&&over>0){x.fillStyle='#fff';glint(X,Y,9*Math.sin(3.14*over/b.rest))}
+      else{const a=over>0?b.p:T*2.5+b.p,s=b.r;x.save();x.translate(X,Y);x.rotate(a);x.fillRect(-s,-s,s*2,s*2);x.restore();if(sp>.95&&b.r>1.8)glint(X,Y,6)}});
+    x.globalAlpha=1};
+  const ro=new ResizeObserver(()=>{size();bits=[]});ro.observe($('start'));size();requestAnimationFrame(tick);
+}
+const start=d=>{if(d?.found){s={...fresh(),found:d.found.filter(id=>BUGS.some(b=>b.id===id)),call:d.call||'',solved:!!d.solved,left:!!d.left,step:d.solved?3:d.step||0}}draw();show(false)};
 draw();show(false);
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else if(window.claude?.hot?.data)start(window.claude.hot.data);
 }
