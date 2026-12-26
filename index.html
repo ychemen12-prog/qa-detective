@@ -429,9 +429,10 @@ transition:transform .3s cubic-bezier(.2,1.6,.4,1),background .25s,box-shadow .2
 :is(#_,.btn).snk{--t:150 214 174;--a:.42}
 #play{position:absolute;--a:.5}#play svg,#pt{position:relative}
 .playing #play{color:#fff;background:#25223a8c}
-@media(hover:hover){:is(#_,.btn):hover{transform:translateY(-2px) scale(1.025);--a:.52}:is(#_,.btn).go:hover{--a:.88}:is(#_,.btn).snk:hover{--a:.62}#play:hover{--a:.68;background:linear-gradient(180deg,#ffffffd9,#ffffffad)}.playing #play:hover{background:#25223ac0}
+@media(hover:hover){:is(#_,.btn):hover{transform:scale(1.03);--a:.52}:is(#_,.btn).go:hover{--a:.88}:is(#_,.btn).snk:hover{--a:.62}#play:hover{--a:.68;background:linear-gradient(180deg,#ffffffd9,#ffffffad)}.playing #play:hover{background:#25223ac0}
 :is(#_,.btn):hover::after,#play:hover::after{transform:translateX(320%);transition:transform .8s ease-out}}
-:is(#_,.btn):active{transform:scale(.97)}
+/* the button may only grow under the cursor: if an edge moved away from it, hover would switch on and off without end */
+:is(#_,.btn):active{transform:scale(1.008);transition-duration:.12s}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(#_,.btn){--a:.8}#play{--a:.85}}
 /* on white cards clear glass would vanish, so it gets a lilac tint */
 :is(#_,.card,dialog,.say2) .btn:not(.go){--t:203 187 246;--a:.42}
