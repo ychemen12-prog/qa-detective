@@ -67,8 +67,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gl::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,#fff0,#ffffffe6,#fff0);transform:translateX(-120%) skewX(-18deg);animation:gleam 3.6s ease-in-out infinite;pointer-events:none}
 @keyframes gleam{0%,45%{transform:translateX(-120%) skewX(-18deg)}85%,100%{transform:translateX(340%) skewX(-18deg)}}
 @media(max-width:820px){.top nav{gap:12px}.top .lnk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top .lnk{width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}}
-@media(max-width:480px){.top i{display:none}.top>a{line-height:1.2}.top{gap:8px}.top nav{gap:9px}.top .main{padding:0 14px}.top .lnk{width:40px;min-height:40px;height:40px}#tune{width:34px}}
-@media(max-width:374px){.top>a{font-size:15px}.top nav{gap:5px}.top .lnk{width:36px;min-height:36px;height:36px}.top .main{padding:0 10px}}
+@media(max-width:480px){.top i{display:none}.top>a{line-height:1.2}.top{gap:8px}.top nav{gap:9px}.top .main{padding:0 14px}.top .lnk{width:40px;min-height:40px;height:40px}#tune{width:38px;height:38px;position:relative}#tune::after{content:"";position:absolute;inset:-4px}}
+@media(max-width:374px){#tune{width:34px;height:34px}.top>a{font-size:15px}.top nav{gap:5px}.top .lnk{width:36px;min-height:36px;height:36px}.top .main{padding:0 10px}}
 </style>
 <header class="top"><a href="#start"><span>Yuliia Chemen<i>, QA engineer</i></span></a><nav><button id="tune" aria-pressed="false" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5L19 3.5V15.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="no" d="M3 3L21 21"/></g></svg></button><a class="shine lnk" href="https://www.linkedin.com/in/yuliia-chemen-32a427293/" target="_blank" rel="noopener" title="LinkedIn"><span class="gl"></span><canvas class="glit" aria-hidden="true"></canvas><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 11V16.500M7.500 7.500V7.600M11.500 16.500V11M11.500 13.500Q11.500 11 14 11T16.500 13.500V16.500"/></g></svg><span>LinkedIn</span></b></a><a class="shine lnk" href="mailto:ychemen12@gmail.com" title="ychemen12@gmail.com"><span class="gl"></span><canvas class="glit" aria-hidden="true"></canvas><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500L12 13.500L20 7.500"/></g></svg><span>Email</span></b></a><a class="shine main" href="#cv"><span class="gl"></span><canvas class="glit" id="glit" aria-hidden="true"></canvas><b>View CV</b></a></nav></header>
 
@@ -89,9 +89,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .d{animation:0s ease-in-out infinite alternate}
 @keyframes nod{from{transform:rotate(-3.500deg)}to{transform:rotate(3.500deg) scaleY(.97)}}@keyframes rock{from{transform:rotate(-7deg)}to{transform:rotate(6deg) translateY(-3px)}}
 @keyframes hitL{0%,10%{transform:rotate(-34deg)}100%{transform:rotate(0)}}@keyframes hitR{0%,10%{transform:rotate(34deg)}100%{transform:rotate(0)}}
-@keyframes cym{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}@keyframes strum{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}@keyframes bow{from{transform:translate(-9px,10px)}to{transform:translate(9px,-10px)}}
+@keyframes cym{from{transform:rotate(4deg)}to{transform:rotate(15deg)}}@keyframes strum{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}@keyframes bow{from{transform:translate(-9px,10px)}to{transform:translate(9px,-10px)}}
 @keyframes press{from{transform:rotate(-9deg)}to{transform:rotate(3deg)}}@keyframes press2{from{transform:rotate(-3deg)}to{transform:rotate(9deg)}}@keyframes float{0%{transform:translateY(20px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-34px) rotate(14deg);opacity:0}}
-.b1{animation-name:nod;animation-duration:.4s}.stL{transform-origin:-38px -92px;animation-name:hitL;animation-duration:.2s}.stR{transform-origin:38px -92px;animation-name:hitR;animation-duration:.4s}.cym{transform-origin:46px -85px;animation-name:cym;animation-duration:.4s}
+.b1{animation-name:nod;animation-duration:.4s}.stL{transform-origin:-38px -92px;animation-name:hitL;animation-duration:.2s}.stR{transform-origin:38px -92px;animation-name:hitR;animation-duration:.4s}.cym{transform-origin:-61px -112px;animation-name:cym;animation-duration:.4s}
 .b2{animation-name:rock;animation-duration:.8s}.strum{transform-origin:-38px -92px;animation-name:strum;animation-duration:.2s}
 .b3{animation-name:nod;animation-duration:1.2s}.bow{animation-name:bow;animation-duration:.6s}
 .b4{animation-name:nod;animation-duration:.8s}.kL{transform-origin:-38px -90px;animation-name:press2;animation-duration:.4s}.kR{transform-origin:38px -90px;animation-name:press;animation-duration:.6s}
@@ -121,8 +121,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <path d="M150 290H270V450H150Z" fill="#f8e6e8"/><path d="M238 290H270V450H238Z" fill="#e6c6cd"/><ellipse cx="210" cy="290" rx="60" ry="10" fill="#fff5f6"/>
 <path d="M290 376H386V450H290Z" fill="#c6d9e8"/><path d="M360 376H386V450H360Z" fill="#a9c2d6"/><ellipse cx="338" cy="376" rx="48" ry="8" fill="#e3eef6"/>
 <path d="M404 320H528V450H404Z" fill="#cdc0e4"/><path d="M494 320H528V450H494Z" fill="#b0a1d0"/><ellipse cx="466" cy="320" rx="62" ry="10" fill="#e6def4"/></g>
-<g transform="translate(80 352) scale(.95)" color="#86b79b"><use href="#legs"/><g class="d b1"><use href="#torso"/></g>
-<g stroke="#25223a" stroke-width="2.5" stroke-linecap="round"><path d="M46 0V-84M46-6L36 0M46-6L56 0"/><g class="d cym"><ellipse cx="46" cy="-85" rx="23" ry="4.500" fill="#cdbdf5" stroke-width="1.5"/></g></g>
+<g transform="translate(80 352) scale(.95)" color="#86b79b"><g fill="none" stroke="#25223a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-46 0L-42-62L-60-112M-44-10L-54 0M-44-10L-34 0"/></g><g class="d cym"><ellipse cx="-61" cy="-114" rx="20" ry="4.500" fill="#cdbdf5" stroke="#25223a" stroke-width="1.500"/><path d="M-65-117.500Q-61-122-57-117.500Z" fill="#9a86d6" stroke="#25223a" stroke-width="1.200"/></g><use href="#legs"/><g class="d b1"><use href="#torso"/></g>
+
 <path d="M-30-10L-38 0M30-10L38 0" stroke="#25223a" stroke-width="3" stroke-linecap="round"/><path d="M-35-40V-13A35 9 0 0 0 35-13V-40Z" fill="#e79aa8"/><path d="M-35-34L-23-7L-12-31L0-4L12-31L23-7L35-34" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M-35-15A35 9 0 0 0 35-15" fill="none" stroke="#51449f" stroke-width="4"/><ellipse cy="-40" rx="35" ry="9.500" fill="#fffaf7" stroke="#51449f" stroke-width="4"/>
 <g class="d stL"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-38-92Q-64-86-48-68"/><path d="M-50-69L-13-43" stroke="#f3d3d9" stroke-width="4" stroke-linecap="round"/><circle cx="-13" cy="-43" r="3.500" fill="#f3d3d9"/></g>
 <g class="d stR"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M38-92Q64-86 48-68"/><path d="M50-69L13-43" stroke="#f3d3d9" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="-43" r="3.500" fill="#f3d3d9"/></g></g>
@@ -134,8 +134,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <g transform="translate(10 -101) rotate(-12)"><path d="M34-2.500H70V2.500H34Z" fill="#25223a"/><path d="M69-3Q80-6 78 2Q75 6 69 3Z" fill="#9c5a67"/><path d="M0-9Q8-14 14-8Q18-5 22-8Q32-14 37-5Q39 0 37 5Q32 14 22 8Q18 5 14 8Q8 14 0 9Q-5 0 0-9Z" fill="#c97f86" stroke="#7d4452" stroke-width="1.600"/><path d="M14-4.500Q18-6 21-4.500M14 4.500Q18 6 21 4.500" stroke="#7d4452" stroke-width="1.500" fill="none"/><path d="M5-1.200H70M5 1.200H70" stroke="#fffaf7" stroke-width=".8"/></g>
 <path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M38-92Q74-82 68-108"/><g class="d bow"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-38-92Q-46-58-8-74"/><path d="M-14-70L46-138" stroke="#7d4452" stroke-width="3" stroke-linecap="round"/><path d="M-10-69L48-134" stroke="#fffaf7" stroke-width="1.800"/></g></g></g>
 <g transform="translate(466 322) scale(1.08)" color="#9a86d6"><g><path d="M-63 0V-196Q-56 -203 -49 -196V0Z" fill="url(#pipe)" stroke="#8d80bd" stroke-width="1.2"/><path d="M-60 -162H-52L-56 -152Z" fill="#25223a" opacity=".75"/><path d="M-47 0V-178Q-40 -185 -33 -178V0Z" fill="url(#pipe)" stroke="#8d80bd" stroke-width="1.2"/><path d="M-44 -144H-36L-40 -134Z" fill="#25223a" opacity=".75"/><path d="M-31 0V-162Q-24 -169 -17 -162V0Z" fill="url(#pipe)" stroke="#8d80bd" stroke-width="1.2"/><path d="M-28 -128H-20L-24 -118Z" fill="#25223a" opacity=".75"/><path d="M17 0V-162Q24 -169 31 -162V0Z" fill="url(#pipe)" stroke="#8d80bd" stroke-width="1.2"/><path d="M20 -128H28L24 -118Z" fill="#25223a" opacity=".75"/><path d="M33 0V-178Q40 -185 47 -178V0Z" fill="url(#pipe)" stroke="#8d80bd" stroke-width="1.2"/><path d="M36 -144H44L40 -134Z" fill="#25223a" opacity=".75"/><path d="M49 0V-196Q56 -203 63 -196V0Z" fill="url(#pipe)" stroke="#8d80bd" stroke-width="1.2"/><path d="M52 -162H60L56 -152Z" fill="#25223a" opacity=".75"/></g><g class="d b4"><use href="#torso"/><use href="#hat"/></g>
-<path d="M-52-54H52V-30H46V0H-46V-30H-52Z" fill="#6a5fa8" stroke="#25223a" stroke-width="2" stroke-linejoin="round"/><path d="M-46-30H46" stroke="#25223a" stroke-width="1.500"/><path d="M-44-50H44V-37H-44Z" fill="#fffaf7"/><path d="M-36 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M-28 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M-20 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M-12 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M-4 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M4 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M12 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M20 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M28 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M36 -50V-37" stroke="#25223a" stroke-width="1"/><path d="M-38.5 -50h5v7h-5z" fill="#25223a"/><path d="M-30.5 -50h5v7h-5z" fill="#25223a"/><path d="M-14.5 -50h5v7h-5z" fill="#25223a"/><path d="M-6.5 -50h5v7h-5z" fill="#25223a"/><path d="M1.5 -50h5v7h-5z" fill="#25223a"/><path d="M17.5 -50h5v7h-5z" fill="#25223a"/><path d="M25.5 -50h5v7h-5z" fill="#25223a"/><path d="M-20-22H20V-6H-20Z" fill="#fff" opacity=".18"/><path d="M-30 0V-8M-22 0V-8M30 0V-8M22 0V-8" stroke="#f7e1e3" stroke-width="4" stroke-linecap="round"/>
-<g class="d kL"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-38-90Q-66-76-24-50"/></g><g class="d kR"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M38-90Q66-76 24-50"/></g></g>
+<path d="M-46 -61H46L54 -47H-54Z" fill="#fffaf7" stroke="#25223a" stroke-width="2" stroke-linejoin="round"/><g stroke="#25223a" stroke-width=".9"><path d="M-38.9 -61L-45.7 -47"/><path d="M-31.8 -61L-37.4 -47"/><path d="M-24.8 -61L-29.1 -47"/><path d="M-17.7 -61L-20.8 -47"/><path d="M-10.6 -61L-12.5 -47"/><path d="M-3.5 -61L-4.2 -47"/><path d="M3.5 -61L4.2 -47"/><path d="M10.6 -61L12.5 -47"/><path d="M17.7 -61L20.8 -47"/><path d="M24.8 -61L29.1 -47"/><path d="M31.8 -61L37.4 -47"/><path d="M38.9 -61L45.7 -47"/></g><g fill="#25223a"><path d="M-43.9 -55.1L-39.6 -55.1L-43.4 -47.0L-48.0 -47.0Z"/><path d="M-36.3 -55.1L-32.0 -55.1L-35.1 -47.0L-39.7 -47.0Z"/><path d="M-21.1 -55.1L-16.9 -55.1L-18.4 -47.0L-23.1 -47.0Z"/><path d="M-13.5 -55.1L-9.3 -55.1L-10.1 -47.0L-14.8 -47.0Z"/><path d="M-5.9 -55.1L-1.7 -55.1L-1.8 -47.0L-6.5 -47.0Z"/><path d="M9.3 -55.1L13.5 -55.1L14.8 -47.0L10.1 -47.0Z"/><path d="M16.9 -55.1L21.1 -55.1L23.1 -47.0L18.4 -47.0Z"/><path d="M32.0 -55.1L36.3 -55.1L39.7 -47.0L35.1 -47.0Z"/><path d="M39.6 -55.1L43.9 -55.1L48.0 -47.0L43.4 -47.0Z"/></g>
+<path d="M-57-47H57V-40H51V0H-51V-40H-57Z" fill="#6a5fa8" stroke="#25223a" stroke-width="2" stroke-linejoin="round"/><path d="M-51-40H51" stroke="#25223a" stroke-width="1.500"/><g fill="#5a4f98" stroke="#cdbdf5" stroke-width="1.500"><path d="M-42-6V-24Q-42-35 -31-35Q-20-35 -20-24V-6Z"/><path d="M-11-6V-24Q-11-35 0-35Q11-35 11-24V-6Z"/><path d="M20-6V-24Q20-35 31-35Q42-35 42-24V-6Z"/></g><path d="M0-14Q-9-21-5-25.500Q-2-28 0-24Q2-28 5-25.500Q9-21 0-14Z" fill="#e79aa8"/>
+<g class="d kL"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M-38-90Q-64-80-25-57"/></g><g class="d kR"><path fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M38-90Q64-80 25-57"/></g></g>
 <g class="nts" fill="#51449f"><path class="n1" d="M146 150v-26l16-4v24a6 5 0 1 1-4-4.500v-13l-8 2v17a6 5 0 1 1-4-1z"/><path class="n2" d="M296 176v-24q8 4 9 12q-3-4-6-4v17a6 5 0 1 1-3-1z" fill="#c0607a"/><path class="n3" d="M392 214v-26l16-4v24a6 5 0 1 1-4-4.500v-13l-8 2v17a6 5 0 1 1-4-1z" fill="#4f7fa6"/></g>
 </svg>
 </div></section>
@@ -198,16 +199,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 #say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100vw - 36px));background:var(--ink);color:#fff;padding:14px 20px;border-radius:16px;z-index:5}
 @media(max-width:1000px){#scene .in{grid-template-columns:minmax(0,1fr)}#book{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}#book{grid-template-columns:minmax(0,1fr)}.tablet{padding:13px;border-radius:30px}.tablet::before{top:4px}.scr{padding:10px 14px}}
+.seg,#scene .sm{display:none}
+/* on a phone the tablet has two tabs, laid over each other so that its height never jumps */
+@media(max-width:620px){#scene .lg{display:none}#scene .sm{display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#ece6fa;border-radius:99px;padding:4px}
+.scr .seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:99px;font-weight:600;color:var(--soft);padding:4px 10px}
+.scr .seg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px #25223a}
+.seg span{min-width:22px;height:22px;border-radius:99px;background:#c2476b;color:#fff;font-size:13px;line-height:22px;text-align:center;font-weight:700}.seg .ok span{background:#4f8a66}
+.scr .tabs{display:none}.scr{gap:8px;padding:6px 12px 12px}.scr .cols>div{grid-area:1/1;gap:7px}.scr .bar button{min-height:30px;padding:2px 8px}
+.scr[data-t="0"] .cols>div:nth-child(2),.scr[data-t="1"] .cols>div:nth-child(1){visibility:hidden}
+.scr .ttl{padding:2px 8px;min-height:32px}.scr .meta button{padding-top:2px;padding-bottom:2px}.scr .say{padding:4px 8px}.scr .sum,.scr .wait,.scr .nxt{padding:8px 12px}.scr .pay{padding:10px 12px}.scr .del{padding:9px 12px}.del i{margin-top:6px}}
 </style>
 <section id="scene" class="band" hidden><div class="tape" aria-hidden="true"><span>CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; CRIME SCENE &nbsp; ✦ &nbsp; DO NOT FEED THE BUGS &nbsp; ✦ &nbsp; </span></div><div class="in">
 <div class="brief">
 <h1 tabindex="-1">Search the crime scene</h1>
-<p>This is the meeting page Mykola saw. Ten things on it are wrong. Some you can see. Others only show up when you use the app, so tap everything.</p>
+<p class="sm">This is the page Mykola saw. Ten things are wrong. Tap everything, and check both tabs.</p><p class="lg">This is the meeting page Mykola saw. Ten things on it are wrong. Some you can see. Others only show up when you use the app, so tap everything.</p>
 <svg class="sleuth" viewBox="-66 -196 160 200" aria-hidden="true" color="#9a86d6"><use href="#legs"/><use href="#armL"/><use href="#torso"/><use href="#hat"/><g class="lens"><path d="M36-92Q50-94 58-104" fill="none" stroke="#25223a" stroke-width="4.5" stroke-linecap="round"/><path d="M52-94L62-114" stroke="#6a5fa8" stroke-width="7" stroke-linecap="round"/><circle cx="69" cy="-133" r="19" fill="#fff" fill-opacity=".55" stroke="#25223a" stroke-width="4.500"/><path d="M58-138Q61-146 69-147" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></g></svg>
 </div>
 <div class="tablet"><button id="crawl" data-id="live" aria-label="Something small is walking on the tablet"><svg viewBox="-66 -190 132 194" aria-hidden="true"><use href="#bug"/></svg></button>
 <div class="scr" id="scr">
 <div class="bar"><button data-ok="The clock is right. The release is getting close.">17:20</button><button data-ok="A full signal. Suspiciously lucky, but not a bug.">5G</button></div>
+<div class="seg" id="seg"><button data-tab="0">Meeting<span></span></button><button data-tab="1">Actions<span></span></button></div>
 <div class="cols"><div>
 <button class="ttl" data-ok="The title matches the calendar invite. It has an alibi.">Launch planning</button>
 <div class="meta"><button data-ok="Three guests were invited: Mariia, Oleh and Mykola. That checks out.">3 guests</button><button data-id="len">Length: −42 min</button></div>
@@ -322,7 +334,13 @@ dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px
 #cv ul:not(.plat){margin:14px 0 0;padding-left:20px}#cv .card li{margin:7px 0}.when{color:var(--soft);font-size:15px;margin-top:6px}
 details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)}summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:18px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;font-weight:400}details[open] summary::after{content:"\2212"}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;padding:8px 0 24px}.tools p{font-size:16px;margin-top:4px}
-.bye{background:var(--sage)}#cv .bye .in{gap:18px}
+.hire{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:clamp(22px,2.6vw,34px);border-radius:26px;background:radial-gradient(60% 120% at 0 0,#ffdbe4,#ffdbe400),radial-gradient(60% 130% at 100% 0,#cfe6fb,#cfe6fb00),radial-gradient(70% 120% at 60% 100%,#dccfff,#dccfff00),#fff;box-shadow:inset 0 0 0 2px #fff,0 0 0 1.500px #9a86d680,0 24px 50px -30px #51449f}
+.hire h2{margin:6px 0}.hire p{margin:0;max-width:34em}.hire .open{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15.500px;color:#2f6147}.open i{width:10px;height:10px;border-radius:50%;background:#4f9a72;animation:live 2s ease-out infinite}@keyframes live{from{box-shadow:0 0 0 0 #4f9a7299}to{box-shadow:0 0 0 10px #4f9a7200}}
+.hire .mg{width:92px;height:92px;border-radius:50%;background:var(--ink);display:grid;place-items:center}.hire .mg svg{width:62px;height:62px}#cv .hire .row{margin:0}#cv .hire .row::before{content:none}
+@media(max-width:900px){.hire{grid-template-columns:72px minmax(0,1fr)}.hire .mg{width:72px;height:72px}.hire .mg svg{width:48px;height:48px}.hire .row{grid-column:1/-1}}@media(max-width:520px){.hire{grid-template-columns:minmax(0,1fr)}.hire .mg{width:60px;height:60px}.hire .mg svg{width:40px;height:40px}}
+.bye{background:var(--sage)}.bye p{line-height:2}.bye p a{font-weight:600}.bye .btn svg{margin-right:10px;flex:none}
+#copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;vertical-align:middle;min-height:40px;padding:4px 14px;border:0;border-radius:99px;font:inherit;font-weight:700;line-height:1.3;color:#3d3286;cursor:pointer;background:linear-gradient(100deg,#ffd9e2,#e2d6ff 45%,#cfe6fb 75%,#ffd9e2);background-size:220% 100%;box-shadow:inset 0 0 0 1.500px #fff,0 0 0 1px #9a86d666,0 6px 20px -6px #8a6fe0;animation:glow 6s ease-in-out infinite alternate}#copy span{min-width:10.500em;text-align:center}#copy svg{width:18px;height:18px;flex:none;opacity:.75}
+@keyframes glow{from{background-position:0 0}to{background-position:100% 0}}@media(hover:hover){#copy:hover{box-shadow:inset 0 0 0 1.500px #fff,0 0 0 2px #9a86d6,0 8px 24px -6px #8a6fe0}}#cv .bye .in{gap:18px}
 @media(max-width:760px){.duo,.two{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr);position:relative}.hero svg{position:absolute;right:0;top:0;width:78px}.hero .stamp,.hero h1{margin-right:92px}}
 @media(max-width:480px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -332,9 +350,11 @@ details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)
 <div class="stamp" id="stamp" hidden></div>
 <h1 tabindex="-1">Yuliia Chemen, QA engineer</h1>
 <ul class="plat"><li>Web</li><li>iOS</li><li>macOS</li></ul>
-<p>I do many types of testing: functional, API, regression, smoke, exploratory, usability, localization, performance and payments.</p>
+<p>I test features from the first build to release: UI and UX, user flows, payments and analytics. And I always check if the product is clear and easy to use for real users.</p>
 <div class="row"><a class="btn go" id="pdf" href="CV_Chemen_Yuliia.pdf" download>Download CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/yuliia-chemen-32a427293/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://t.me/Che_Yuliia" target="_blank" rel="noopener">Telegram</a><a class="btn" href="mailto:ychemen12@gmail.com">ychemen12@gmail.com</a></div>
 </div><svg viewBox="-60 -195 120 200" aria-hidden="true" color="#9a86d6"><use href="#bug"/><use href="#hat"/></svg></div>
+<div class="hire"><span class="mg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25.5 25.5L35.5 35.5" stroke="#cdbdf5" stroke-width="6" stroke-linecap="round"/><circle cx="16" cy="16" r="12.5" fill="#e9f3fa" stroke="#fff" stroke-width="3"/><g stroke="#25223a" stroke-width="1.3" stroke-linecap="round"><path d="M10.5 15L8 13.5M10 18.5H7.5M21.5 15L24 13.5M22 18.5H24.5M14.5 9L12.8 6.8M17.5 9L19.2 6.8"/></g><ellipse cx="16" cy="18" rx="5.6" ry="6.3" fill="#e79aa8"/><path d="M16 12V24" stroke="#25223a" stroke-width="1"/><circle cx="16" cy="11" r="3.2" fill="#25223a"/><g fill="#fff"><circle cx="13.3" cy="16.5" r="1"/><circle cx="18.7" cy="16.5" r="1"/><circle cx="13.6" cy="20.3" r="1"/><circle cx="18.4" cy="20.3" r="1"/></g><path d="M8 12Q10 7.5 14 6.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><p class="open"><i></i>Open to part-time work</p><h2>Need a detective for your product?</h2><p>I can check it for bugs and show you what could be better. Paid by the hour.</p></div>
+<div class="row"><a class="btn go" href="mailto:ychemen12@gmail.com?subject=Please%20check%20my%20product&amp;body=Hi%20Yuliia%2C%0A%0AMy%20product%3A%20%0AWhat%20I%20want%20to%20check%3A%20%0A">Tell me about it</a><a class="btn" href="https://t.me/Che_Yuliia" target="_blank" rel="noopener">Telegram</a></div></div>
 <div class="duo">
 <div class="tile big"><b>800+</b><p>bugs, tasks and product improvements found and reported at Spellar AI</p></div>
 <div class="tile" style="background:var(--blush)"><h2>AI helps me plan. I do the checking.</h2><p>I use AI to plan releases and look for the likely cause of a bug. I also built AI agents and reusable prompts in Claude Code that help me create QA test plans, bug reports and other test documentation.</p><p><strong>But I never hand my work over to AI completely. I'm used to checking everything myself.</strong></p></div>
@@ -361,8 +381,8 @@ details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)
 <div><h3>Location and English</h3><p>Ukraine. English B2.</p></div>
 </div></details></div>
 </div></div>
-<div class="band bye"><div class="in"><h2>Have a case for me?</h2><p>Write to me at ychemen12@gmail.com or on Telegram. And if you found an eleventh bug on this site, I want the report.</p>
-<div class="row"><button class="btn go" id="copy">Copy my email</button><button class="btn" id="again">Play from the start</button></div></div></div>
+<div class="band bye"><div class="in"><h2>Have a case for me?</h2><p>Write to me at <button id="copy" title="Copy the address"><span>ychemen12@gmail.com</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V4.500A1.500 1.500 0 0 1 8.500 3H15.500A1.500 1.500 0 0 1 17 4.500V11.500A1.500 1.500 0 0 1 15.500 13H13M4.500 7H11.500A1.500 1.500 0 0 1 13 8.500V15.500A1.500 1.500 0 0 1 11.500 17H4.500A1.500 1.500 0 0 1 3 15.500V8.500A1.500 1.500 0 0 1 4.500 7Z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg></button> or on <a href="https://t.me/Che_Yuliia" target="_blank" rel="noopener">Telegram</a>. And if you found an eleventh bug on this site, I want the report.</p>
+<div class="row"><a class="btn go" href="mailto:ychemen12@gmail.com?subject=A%20case%20for%20Yuliia&amp;body=Hi%20Yuliia%2C%0A%0A"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500L12 13.500L20 7.500"/></g></svg>Send me an email</a><button class="btn" id="again">Play from the start</button></div></div></div>
 </section>
 
 <style>
@@ -390,6 +410,27 @@ details{background:#ffffffa0;border-radius:20px;padding:4px clamp(20px,3vw,34px)
 @media(max-width:620px){#snake.band{padding:12px 14px 20px}#snake .in{gap:0}#snake h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#snake .lead,.eaten{display:none}.play2{gap:12px;display:flex;flex-direction:column}.play2>*{width:100%}
 .gb{padding:12px 12px 14px;border-radius:26px 26px 46px 26px}.lcdf{padding:8px 9px 10px;border-radius:15px}.pad{margin-top:12px;grid-template-columns:repeat(3,66px);grid-template-rows:repeat(3,44px)}
 #told{order:-1}.tell{grid-template-columns:54px minmax(0,1fr);gap:14px}.ava{width:54px;height:54px}.say2{padding:11px 15px;min-height:128px;font-size:15px;line-height:1.35;border-radius:18px}.say2::before{top:18px}.say2 h2{font-size:21px;margin-bottom:2px}.eaten{margin-top:10px}.eaten i{width:12px;height:12px}.tips{display:none}#ov b{font-size:19px}#ov{font-size:14px;gap:8px}}
+#cv .row{width:fit-content;max-width:100%}
+/* iOS-like glass on the first page and on the CV page: tinted, blurred, with light on the rim. Soft colour spots behind give the glass something to bend */
+:is(#start,#cv) .row{position:relative}
+:is(#start,#cv) .row::before{content:"";position:absolute;inset:-46px -60px -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#f0a0b8b3,#f0a0b800) 2% 0/42% 78%,radial-gradient(closest-side,#8fc3f0b3,#8fc3f000) 78% 0/52% 74%,radial-gradient(closest-side,#93d3aaa6,#93d3aa00) 14% 100%/58% 66%,radial-gradient(closest-side,#b794f3a6,#b794f300) 100% 100%/50% 72%;background-repeat:no-repeat}
+#start .txt,#cv .in{position:relative;z-index:0}
+@media(max-width:760px){:is(#start,#cv) .row::before{left:-18px;right:-18px}}#start.band,#cv{overflow-x:clip}
+:is(#start,#cv) .row .btn,#play{--t:255 255 255;--a:.34;border:0;color:var(--ink);position:relative;overflow:hidden;
+background:linear-gradient(180deg,rgb(var(--t)/calc(var(--a) + .16)),rgb(var(--t)/var(--a)) 55%,rgb(var(--t)/calc(var(--a) + .08)));
+-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);
+box-shadow:inset 0 1.500px 1px #ffffffe6,inset 0 -1.500px 1px #ffffff80,inset 1.500px 0 1px #ffffff73,inset -1.500px 0 1px #ffffff73,inset 0 -10px 16px -10px #ffffff99,0 0 0 1px #25223a1a,0 12px 26px -14px #25223a80;
+transition:transform .3s cubic-bezier(.2,1.6,.4,1),background .25s,box-shadow .25s}
+:is(#start,#cv) .row .btn::before,#play::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120% 90% at 50% -35%,#ffffff8c,#ffffff00 70%);pointer-events:none}
+:is(#start,#cv) .row .btn::after,#play::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,#fff0,#ffffff8c,#fff0);transform:translateX(-130%);pointer-events:none}
+:is(#start,#cv) .row .go{--t:81 68 170;--a:.68;color:#fff;text-shadow:0 1px 2px #25223a59}:is(#start,#cv) .row .go::before{background:radial-gradient(120% 90% at 50% -35%,#ffffff59,#ffffff00 70%)}
+:is(#start,#cv) .row .snk{--t:150 214 174;--a:.42}
+#play{position:absolute;--a:.5}#play svg,#pt{position:relative}
+.playing #play{color:#fff;background:#25223a8c}
+@media(hover:hover){:is(#start,#cv) .row .btn:hover{transform:translateY(-2px) scale(1.025);--a:.52}:is(#start,#cv) .row .go:hover{--a:.88}:is(#start,#cv) .row .snk:hover{--a:.62}#play:hover{--a:.68;background:linear-gradient(180deg,#ffffffd9,#ffffffad)}.playing #play:hover{background:#25223ac0}
+:is(#start,#cv) .row .btn:hover::after,#play:hover::after{transform:translateX(320%);transition:transform .8s ease-out}}
+:is(#start,#cv) .row .btn:active{transform:scale(.97)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(#start,#cv) .row .btn{--a:.8}#play{--a:.85}}
 </style>
 <section id="snake" class="band" hidden><div class="in">
 <h1 tabindex="-1">Fine, just Snake</h1>
@@ -455,13 +496,18 @@ const CLUES=[
 {t:'Mariia, Oleh and Mykola were invited. Only those three joined.',s:2,ok:'Right. There were no strangers in the call.',no:'This clue is about who was in the call. Who is accused of that?'}];
 const N=BUGS.length,fresh=()=>({found:[],step:0,solved:false,left:false,call:''});
 let just='',saving=false,s=fresh(),fb='',good=true,timer,typing;
-const cards=[...document.querySelectorAll('.tablet button')];
+const cards=[...document.querySelectorAll('.tablet button:not([data-tab])')];
+// two tabs on a phone; on a wide screen both halves are visible and the tabs are hidden
+const halves=[...document.querySelectorAll('.cols>div')],shown=b=>getComputedStyle(b).visibility!=='hidden';
+const tab=n=>{$('scr').dataset.t=n;[...$('seg').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};tab(0);
 
 const draw=()=>{
   if(!saving)$('sv').textContent=s.found.includes('save')?'Saved!':'Save notes';
   const seen={};cards.forEach(b=>{const n=s.found.indexOf(b.dataset.id);b.classList.toggle('found',n>=0);
     b.classList.toggle('first',n>=0&&!seen[n]);if(n>=0)seen[n]=1});
   $('dots').innerHTML=BUGS.map((b,i)=>`<i class="${i<s.found.length?'y':''}"></i>`).join('');$('none').hidden=!!s.found.length;
+  halves.forEach((h,i)=>{const left=new Set([...h.querySelectorAll('[data-id]')].map(b=>b.dataset.id).filter(id=>!s.found.includes(id))).size,b=$('seg').children[i];
+    b.lastChild.textContent=left||'✓';b.classList.toggle('ok',!left);b.setAttribute('aria-label',`${b.firstChild.data}, ${left?left+' bugs left':'all bugs found'}`)});
   $('count').textContent=`Casebook: ${s.found.length} of ${N}`;
   $('book').innerHTML=[...s.found].reverse().map(id=>`<li class="${id===just?'new':''}"><button data-b="${id}">${BUGS.find(b=>b.id===id).t}</button></li>`).join('');
   const all=s.found.length===N;$('hint').hidden=all;$('next').classList.toggle('go',all);
@@ -521,6 +567,7 @@ const open=id=>{
   $('ok').textContent=s.found.length===N?'All ten found. To the suspects':`Keep searching, ${s.found.length} of ${N} found`;$('card').showModal();
 };
 document.querySelector('.tablet').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab)return tab(+b.dataset.tab);
   if(b.dataset.ok)return say(b.dataset.ok);
   // the Save button acts first: it says "Saved", and only then the case card opens
   if(b.dataset.id==='save'&&!s.found.includes('save')){if(saving)return;saving=true;$('sv').textContent='Saving...';
@@ -529,7 +576,8 @@ document.querySelector('.tablet').onclick=e=>{const b=e.target.closest('button')
 $('book').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.b)};
 $('card').addEventListener('close',()=>{if(just){draw();just=''}});
 $('ok').onclick=()=>{$('card').close();if(s.found.length===N)location.hash='suspects'};
-$('hint').onclick=()=>{const b=BUGS.find(x=>!s.found.includes(x.id));if(!b)return;say(b.h);const src=$('hint').getBoundingClientRect();
+$('hint').onclick=()=>{const todo=BUGS.filter(x=>!s.found.includes(x.id)),at=x=>cards.find(c=>c.dataset.id===x.id);
+  const b=todo.find(x=>shown(at(x)))||todo[0];if(!b)return;if(!shown(at(b)))tab(1-$('scr').dataset.t);say(b.h);const src=$('hint').getBoundingClientRect();
   const els=cards.filter(x=>x.dataset.id===b.id);els[0].scrollIntoView({block:'center'});
   spell(src,els.map(e=>e.getBoundingClientRect()));
   els.forEach(el=>{el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),b.id==='live'?6000:3000)})};
@@ -539,8 +587,9 @@ $('line').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retur
   (s.solved?$('how'):$('line').querySelector('button:not(:disabled)')).focus({preventScroll:true})};
 $('leave').onclick=()=>{s.left=!s.left;draw()};
 $('call').onclick=e=>{const b=e.target.closest('button');if(b){s.call=b.dataset.c;draw()}};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('ychemen12@gmail.com');$('copy').textContent='Email copied'}catch{$('copy').textContent='ychemen12@gmail.com'}};
-$('again').onclick=()=>{s=fresh();fb='';draw();location.hash='start'};
+$('copy').onclick=async()=>{const s=$('copy').firstChild,w=x=>{s.textContent=x;clearTimeout($('copy').t);$('copy').t=setTimeout(()=>s.textContent='ychemen12@gmail.com',1600)};
+  try{await navigator.clipboard.writeText('ychemen12@gmail.com');w('Address copied')}catch{getSelection().selectAllChildren(s)}};
+$('again').onclick=()=>{s=fresh();tab(0);fb='';draw();location.hash='start'};
 addEventListener('hashchange',()=>show(true));
 // Glitter on the shiny header buttons. Only View CV, the main one, also drops flecks
 document.querySelectorAll('.glit').forEach(c=>{
@@ -650,9 +699,12 @@ document.querySelectorAll('.glit').forEach(c=>{
   const loop=ms=>{requestAnimationFrame(loop);if($('snake').hidden||st!=='run')return;wait+=Math.min(200,ms-last);last=ms;const gap=165-got*5;let moved=false;while(wait>=gap&&st==='run'){wait-=gap;step();moved=true}
     const k=ms/300|0;if(moved||k!==blink){blink=k;paint()}};
   $('ob').onclick=run;$('pz').onclick=()=>st==='run'?pause():st==='pause'||st==='ready'?run():0;
-  document.querySelectorAll('.pad [data-d]').forEach(b=>{b.onpointerdown=()=>turn(+b.dataset.d);b.onclick=e=>{if(!e.detail)turn(+b.dataset.d)}});
+  document.querySelectorAll('.pad [data-d]').forEach(b=>{b.onpointerdown=e=>{if(!e.button)turn(+b.dataset.d)};b.onclick=e=>{if(!e.detail)turn(+b.dataset.d)}});
   addEventListener('keydown',e=>{if($('snake').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const d={ArrowUp:0,KeyW:0,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowLeft:3,KeyA:3}[e.code];
-    if(d!==undefined){e.preventDefault();turn(d)}else if((e.code==='Space'||e.code==='Enter')&&!e.target.closest('button,a')){e.preventDefault();st==='run'?pause():run()}});
+    if(d!==undefined){e.preventDefault();turn(d)}else if(e.code==='Space'&&e.target.closest('.pad')||(e.code==='Space'||e.code==='Enter')&&!e.target.closest('button,a')){e.preventDefault();if(!e.repeat)st==='run'?pause():run()}});
+  // a mouse click must not leave the focus on a button, or the space bar would press that button again instead of pausing
+  addEventListener('keyup',e=>{if(e.code==='Space'&&!$('snake').hidden&&e.target.closest('.pad'))e.preventDefault()});
+  document.addEventListener('mousedown',e=>{if(!$('snake').hidden&&e.target.closest('.pad button,#tune'))e.preventDefault()});
   let tx,ty;cv.parentNode.style.touchAction='none';
   cv.onpointerdown=e=>{tx=e.clientX;ty=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=()=>{tx=undefined};
   cv.onpointermove=e=>{if(tx===undefined)return;const a=e.clientX-tx,b=e.clientY-ty;if(Math.max(Math.abs(a),Math.abs(b))<18)return;turn(Math.abs(a)>Math.abs(b)?(a>0?1:3):(b>0?2:0));tx=e.clientX;ty=e.clientY};
