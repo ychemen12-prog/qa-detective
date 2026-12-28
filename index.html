@@ -324,12 +324,12 @@ dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px
 <div class="card g rep"><h2>The bug report we send</h2>
 <p class="tt"><span>[BUG]</span> <span>[iPadOS]</span> <span>[Build 1.1.1]</span> Wrong speaker names are shown in the notes when a participant leaves the call</p>
 <div class="env"><h3>Environment</h3><dl><div><dt>App build</dt><dd>Murmur 1.1.1</dd></div><div><dt>Device</dt><dd>iPad Air 11-inch (M3)</dd></div><div><dt>OS</dt><dd>iPadOS 26.7.4</dd></div><div><dt>User ID</dt><dd><code>usr_20458</code></dd></div><div><dt>Meeting ID</dt><dd><code>1587</code></dd></div><div><dt>Network</dt><dd>5G</dd></div></dl></div>
-<div><h3>Steps to reproduce</h3><ol><li>Start a call with three people: Mariia, Oleh and Mykola.</li><li>Mariia leaves the call.</li><li>Oleh speaks, then Mykola speaks.</li><li>End the call and open the notes.</li></ol></div>
-<div class="ae"><div><h3>Actual result</h3><p>Oleh's words are shown under Mykola's name. Mykola's words are shown under "Unknown speaker".</p></div>
+<div><h3>Steps to reproduce</h3><ol><li>Start a call with 3 people: Speaker 1, Speaker 2 and Speaker 3.</li><li>Speaker 1 leaves the call.</li><li>Speaker 2 talks, then Speaker 3 talks.</li><li>End the call and open the notes.</li></ol></div>
+<div class="ae"><div><h3>Actual result</h3><p>Speaker 2's words are shown under Speaker 3's name. Speaker 3's words are shown under "Unknown speaker".</p></div>
 <div><h3>Expected result</h3><p>Each person's words are shown under their own name.</p></div></div>
 <div class="tn"><h3>Technical notes</h3><ul>
 <li><b>Likely cause:</b> the speaker list is renumbered when someone leaves, but the audio keeps the old speaker numbers.</li>
-<li><b>Before:</b> <code>0 Mariia, 1 Oleh, 2 Mykola</code> <b>After:</b> <code>0 Oleh, 1 Mykola</code>. Voice 1 is still Oleh, but the name is now Mykola.</li>
+<li><b>Before:</b> <code>0: Speaker 1, 1: Speaker 2, 2: Speaker 3</code> <b>After:</b> <code>0: Speaker 2, 1: Speaker 3</code>. Voice 1 still belongs to Speaker 2, but the app now shows Speaker 3's name.</li>
 <li><b>Scope:</b> not reproduced when everyone stays until the end of the call.</li>
 <li><b>Suggestion:</b> link each voice to a permanent speaker ID, not to a position in the list.</li></ul></div></div>
 <div class="card g"><h2>One last decision. The release is in five minutes.</h2>
