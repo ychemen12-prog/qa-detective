@@ -530,7 +530,7 @@ if(mine&&!me){
   const js=document.createElement('script');js.async=true;js.crossOrigin='anonymous';js.src='https://eu-assets.i.posthog.com/static/array.js';document.head.append(js);
 }
 // pages: each is counted once per visit
-const seen={},page=()=>{const h=location.hash.slice(1),n={scene:'case_started',cv:'cv_opened'}[h];if(n&&!seen[n]){seen[n]=1;track(n)}};
+const seen={},page=()=>{const h=location.hash.slice(1),n={scene:'case_started',suspects:'suspects_opened',cv:'cv_opened'}[h];if(n&&!seen[n]){seen[n]=1;track(n)}};
 addEventListener('hashchange',page);page();
 // links to Yuliia and the CV file
 document.addEventListener('click',e=>{const a=e.target.closest?.('a,#copy');if(!a)return;const h=a.getAttribute('href')||'';
@@ -677,12 +677,12 @@ $('hint').onclick=()=>{const todo=BUGS.filter(x=>!s.found.includes(x.id)),at=x=>
   const els=cards.filter(x=>x.dataset.id===b.id);els[0].scrollIntoView({block:'center'});
   spell(src,els.map(e=>e.getBoundingClientRect()));
   els.forEach(el=>{el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');setTimeout(()=>el.classList.remove('hint'),b.id==='live'?9000:7000)})};
-$('line').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.s,c=CLUES[s.step];
+$('line').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.s,c=CLUES[s.step];track('suspect_clicked',{suspect:SUS[i].n,correct:c?i===c.s:true,clue:s.step+1});
   if(c){good=i===c.s;if(good){fb=c.ok;s.step++}else fb=c.no}else{s.solved=true;fb='';track('case_closed',{bugs_found:s.found.length})}
   draw();type([$('clue').querySelector('.fb'),(!c||good)&&$('clue').querySelector('h2')]);$('clue').scrollIntoView({block:'nearest',behavior:'smooth'});
   (s.solved?$('how'):$('line').querySelector('button:not(:disabled)')).focus({preventScroll:true})};
-$('leave').onclick=()=>{s.left=!s.left;draw()};
-$('call').onclick=e=>{const b=e.target.closest('button');if(b){s.call=b.dataset.c;draw()}};
+$('leave').onclick=()=>{s.left=!s.left;track('mariia_clicked',{action:s.left?'leaves':'show_again'});draw()};
+$('call').onclick=e=>{const b=e.target.closest('button');if(b){s.call=b.dataset.c;track('release_clicked',{decision:s.call});draw()}};
 $('copy').onclick=async()=>{const s=$('copy').firstChild,w=x=>{s.textContent=x;clearTimeout($('copy').t);$('copy').t=setTimeout(()=>s.textContent='ychemen12@gmail.com',1600)};
   try{await navigator.clipboard.writeText('ychemen12@gmail.com');w('Address copied')}catch{getSelection().selectAllChildren(s)}};
 $('again').onclick=()=>{s=fresh();tab(0);fb='';draw();location.hash='start'};
